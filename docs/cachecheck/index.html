@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="../bar.css">
+  <link rel="icon" href="../mark.svg">
+  <link rel="canonical" href="https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/">
+  <meta name="referrer" content="no-referrer">
+  <title>CacheCheck · Compare warm and cold LLM answers</title>
+  <meta name="description" content="Inspect a synthetic LLM release regression hidden by a flat accuracy score. Compare repeated replies and cache counters across two builds.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="trials.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="toolkit-bar"><a href="../">← All four tools</a><a href="../integration.html#cachecheck">Integration</a><a href="../evidence.html#cachecheck">Research</a></div>
+  <header>
+    <div class="wrap top">
+      <div class="wordmark">
+        <svg aria-hidden="true" width="35" height="35" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="9" fill="#005d57"/>
+          <g stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+            <path d="m7 12 11-5 11 5-11 5zM7 18l8 3.7M7 24l8 3.7"/>
+            <path d="m19 24 3.5 3.5L30 19" stroke="#97f3c3" stroke-width="3"/>
+          </g>
+        </svg>
+        CacheCheck
+      </div>
+      <nav aria-label="Getting started">
+        <a href="#replay">Local replay</a>
+        <a class="action" href="https://github.com/aditi-p31/cache-divergence-study/blob/7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job" target="_blank" rel="noopener noreferrer">Check your release <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Which answers regressed?</h1>
+    <p class="intro">Compare two releases of a warehouse assistant on 10 synthetic bin lookups. Each release answers twice with a warm cache and twice on a cold control. <a href="https://huggingface.co/spaces/aditiPatodiya/cachecheck/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">Read the walkthrough</a></p>
+    <noscript>Enable JavaScript to explore the trials. The local replay below works without it.</noscript>
+    <section aria-label="Interactive comparison" id="experiment" hidden>
+      <fieldset id="trial-picker">
+        <legend>Choose a trial</legend>
+        <div class="choices">
+          <label><input type="radio" name="trial" value="flat" checked><span>Flat accuracy</span></label>
+          <label><input type="radio" name="trial" value="fixed"><span>Fixed answer</span></label>
+          <label><input type="radio" name="trial" value="cold"><span>Cold loss</span></label>
+          <label><input type="radio" name="trial" value="unstable"><span>Unstable repeat</span></label>
+          <label><input type="radio" name="trial" value="invalid"><span>Invalid export</span></label>
+        </div>
+      </fieldset>
+      <div class="result" role="status" aria-atomic="true">
+        <div class="decision">
+          <div class="eyebrow">Score check <span aria-hidden="true">/</span> <span id="exit"></span></div>
+          <h2 id="verdict"></h2>
+          <p id="reason"></p>
+        </div>
+        <div class="metrics" id="metrics"></div>
+      </div>
+      <section id="inspection" aria-labelledby="matrix-title">
+        <div class="title-row">
+          <h2 id="matrix-title">Changes by lookup</h2>
+          <p class="legend" id="legend"><span aria-hidden="true">✓</span> Correct in both releases</p>
+        </div>
+        <p class="help">Choose a part to inspect its replies and cached tokens.</p>
+        <div id="matrix" role="group" aria-label="Inspect one of the ten lookups"></div>
+        <div class="detail" role="region" aria-label="Selected lookup" aria-live="polite" aria-atomic="true">
+          <div>
+            <div class="eyebrow" id="line"></div>
+            <h3 id="part"></h3>
+            <p id="question"></p>
+            <p>Expected bin <strong id="answer"></strong></p>
+          </div>
+          <div>
+            <table id="replies">
+              <caption class="sr">Recorded replies and cached tokens by attempt</caption>
+              <thead><tr>
+                <th scope="col">Attempt</th>
+                <th scope="col">A1 <span>Warm</span></th>
+                <th scope="col">B1 <span>Cold</span></th>
+                <th scope="col">B2 <span>Cold</span></th>
+                <th scope="col">A2 <span>Warm</span></th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="note">Both releases report the same cached token counts per attempt. A cross marks a wrong bin.</p>
+          </div>
+        </div>
+      </section>
+      <details id="raw">
+        <summary>View the Python comparison result</summary>
+        <p>These are saved outputs of <code>check.py --locate</code> with CacheCheck 0.5.1. Only the flat accuracy trial uses the original example unchanged. Keep plan positions private in a real run.</p>
+        <pre tabindex="0" id="report"></pre>
+      </details>
+    </section>
+    <section class="bottom" id="replay" aria-label="Use CacheCheck locally">
+      <div>
+        <h2>Replay the flat score</h2>
+        <p><a href="https://huggingface.co/spaces/aditiPatodiya/cachecheck/blob/main/GUIDE.md#reproduce-the-decision-locally" target="_blank" rel="noopener noreferrer">Download just the tool</a> or start from the root of the <a href="https://github.com/aditi-p31/cache-divergence-study/tree/7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e/cachecheck/examples/answer_key" target="_blank" rel="noopener noreferrer">pinned repository</a>. Use Python 3.8+ in a POSIX shell. No package install or GPU is needed.</p>
+        <pre tabindex="0"><code>cd cachecheck/examples/answer_key
+python3 -IB demo.py
+python3 -IB rehearse.py</code></pre>
+        <p>The first self-test reproduces the hold. The second checks a pass, a regression and a bad cold control. Both scripts exit 0 when the expected outcomes match.</p>
+      </div>
+      <div>
+        <h2>Before a real rollout</h2>
+        <p>A loss or new disagreement in correctness between warm and cold requires review even when both scores meet the minimum. These invented replies cannot establish the cause.</p>
+        <p>Use the <a href="https://github.com/aditi-p31/cache-divergence-study/blob/7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job" target="_blank" rel="noopener noreferrer">trusted collector workflow</a> to verify traces for both builds. Require process exit 0 and a fresh result with <code>exit_code</code> 0 and <code>both_traces_checked</code> set to boolean <code>true</code>. Review warnings before deciding.</p>
+      </div>
+    </section>
+    <p class="scope">This browser demo reads only bundled synthetic examples. It makes no model calls and accepts no uploads.</p>
+  </main>
+  <footer class="wrap">
+    <a href="https://huggingface.co/aditiPatodiya" target="_blank" rel="noopener noreferrer">Aditi Patodiya</a>
+    <a href="https://github.com/aditi-p31/cache-divergence-study/tree/main/cachecheck" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://pypi.org/project/llm-cachecheck/0.5.1/" target="_blank" rel="noopener noreferrer">PyPI</a>
+    <a href="https://huggingface.co/datasets/aditiPatodiya/cache-divergence-llm-serving" target="_blank" rel="noopener noreferrer">Study dataset</a>
+    <a href="https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3" target="_blank" rel="noopener noreferrer">Tool collection</a>
+  </footer>
+</body>
+</html>

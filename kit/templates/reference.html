@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{{ title }} · {{ source }}</title>
+<style>
+{{ css|safe }}
+header{position:sticky;top:0;background:white;z-index:1}header a{font-size:.95rem}
+:target{scroll-margin-top:7.5rem;background:#fdf5d6}
+a[href^="https:"]::after{content:" ↗";font-size:.8em}
+h3,h4{margin-top:1.8rem}
+</style></head>
+<body>
+<header><a href="../START.html">← {{ title }} trial</a><a href="../{{ source }}" download>Save Markdown</a></header>
+<main>
+<div class="kicker">Reference · {{ source }}</div>
+<p><small>Links marked ↗ open online. The trial includes selected source files. Some instructions below require the full project or a service you operate.</small></p>
+<article>{{ body|safe }}</article>
+</main>
+<footer><a href="../START.html">Back to the trial</a><a href="../START.html#review">Private notes</a></footer>
+</body></html>

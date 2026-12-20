@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>What the benchmarks measured · LLM Reliability &amp; Efficiency Toolkit</title>
+<meta name="description" content="Explore cached LLM responses, model regressions, conflicting coding instructions and energy per solved task. Try four browser demos or run offline.">
+<meta name="author" content="Aditi Patodiya">
+<meta property="og:title" content="What the benchmarks measured">
+<meta property="og:description" content="Explore cached LLM responses, model regressions, conflicting coding instructions and energy per solved task. Try four browser demos or run offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aditi-p31.github.io/llm-evaluation-toolkit/evidence.html">
+<link rel="canonical" href="https://aditi-p31.github.io/llm-evaluation-toolkit/evidence.html">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap spread">
+<a class="identity" href="./"><img width="34" height="34" alt="" src="mark.svg">LLM Evaluation Toolkit</a>
+<nav aria-label="Main">
+<a href="./">Tools</a>
+<a href="integration.html">Integration</a>
+<a aria-current="page" href="evidence.html">Research</a>
+<a href="https://github.com/aditi-p31/llm-evaluation-toolkit">GitHub ↗</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+
+<article class="page">
+<p class="eyebrow">Research &amp; data</p>
+<h1>What the benchmarks measured</h1>
+<p>The four studies answer different questions. Use the figures below to choose a check and set acceptance criteria on your own workload. The linked dataset revisions preserve the methods behind the numbers.</p>
+<div class="section-title"><h2 id="cachecheck">CacheCheck</h2><a href="cachecheck/">Try CacheCheck <span aria-hidden="true">→</span></a></div>
+<p><strong>How often did a conversation change when the server reused a prompt prefix?</strong> The study compared 80 multi-turn Berkeley Function Calling Leaderboard episodes under ten randomized episode orders. For Qwen2.5-7B-Instruct on llama.cpp b10434 and an RTX 4090, the mean share of episodes with a different trajectory was <strong>37.4% with F16 weights</strong> and <strong>82.5% with Q4_K_M weights</strong>. Both used a 16-bit key-value cache.</p>
+<p>A changed trajectory can still solve the task. The <a href="integration.html#cachecheck">release exercise</a> uses a synthetic answer key to show how to test correctness separately.</p>
+<p><a href="https://arxiv.org/abs/2609.04748">Paper · arXiv 2609.04748</a> · <a href="https://huggingface.co/datasets/aditiPatodiya/cache-divergence-llm-serving/blob/be21f7bd24be2f63848c1bdac5d835d173cdde45/README.md">Sweep data and methods</a> · <a href="https://huggingface.co/spaces/aditiPatodiya/cachecheck">Demo</a></p>
+<div class="section-title"><h2 id="quantcheck">QuantCheck</h2><a href="quantcheck/">Try QuantCheck <span aria-hidden="true">→</span></a></div>
+<p><strong>Can a short coding screen flag builds worth investigating?</strong> The audit screened 305 official Ollama tags and 22 community GGUF files on 15 HumanEval+ tasks. <strong>Seven of the 305 official tags</strong> met the study’s criteria for non-functional behavior after testing on all 164 tasks. Six solved zero tasks and one solved six. Those seven tags came from three model variants.</p>
+<p>The short screen alone can flag healthy builds. Results depend on the artifact, runtime and prompt template. The <a href="integration.html#quantcheck">text routing exercise</a> uses synthetic replies and has no calibrated failure rate.</p>
+<p><a href="https://arxiv.org/abs/2609.05881">Paper · arXiv 2609.05881</a> · <a href="https://huggingface.co/datasets/aditiPatodiya/quantcheck-audit/blob/369d61c974134a365bb8d8111d30685a76f68587/README.md">Artifact audit and scoring rules</a> · <a href="https://huggingface.co/spaces/aditiPatodiya/quantcheck">Demo</a></p>
+<div class="section-title"><h2 id="context-clash">Context Clash</h2><a href="context-clash/">Try Context Clash <span aria-hidden="true">→</span></a></div>
+<p><strong>How often did coding-agent guides conflict in the sample?</strong> Two annotators independently reviewed 241 eligible pairs across 128 repositories. After adjudication, <strong>38 pairs in 28 repositories</strong> contained conflicts. These are raw sample counts. The held-out detector benchmark contains 149 pairs from 77 repositories, including 23 conflicting pairs.</p>
+<p>The labels measure conflict prevalence. To measure detector accuracy, <a href="https://aditi-p31.github.io/context-clash/">score predictions against the held-out labels</a>. The <a href="integration.html#context-clash">package exercise</a> illustrates three synthetic cases and still requires human review.</p>
+<p><a href="https://arxiv.org/abs/2612.00485">Paper · arXiv 2612.00485</a> · <a href="https://huggingface.co/datasets/aditiPatodiya/context-clash-instruction-conflicts/blob/2e1df371a87b8af7ceb149fd951724278d666118/README.md">Adjudicated labels and splits</a> · <a href="https://huggingface.co/spaces/aditiPatodiya/context-clash">Demo</a></p>
+<div class="section-title"><h2 id="joulepick">JoulePick</h2><a href="joulepick/">Try JoulePick <span aria-hidden="true">→</span></a></div>
+<p><strong>What did a lower-energy file stop solving?</strong> The study measured 24 Qwen2.5-Coder-Instruct files on one MacBook Air M2, with one sample per file on each of 542 EvalPlus tasks. This <a href="integration.html#joulepick">worked comparison</a> uses two of those files.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th class="numeric">Solved</th>
+<th class="numeric">Solved only by this file</th>
+<th class="numeric">Joules per solve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3b_q5_K_M</code></td>
+<td class="numeric">367</td>
+<td class="numeric">20</td>
+<td class="numeric">101.19</td>
+</tr>
+<tr>
+<td><code>3b_q4_K_M</code></td>
+<td class="numeric">366</td>
+<td class="numeric">19</td>
+<td class="numeric">69.41</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second file used <strong>31.4% less energy per solve</strong> on this run. The one-solve gap hides 39 changed outcomes. Energy includes failed attempts and covers CPU, GPU and memory above idle. Whole-system electricity use and performance on another machine require separate measurements.</p>
+<p><a href="https://arxiv.org/abs/2611.17605">Paper · arXiv 2611.17605</a> · <a href="https://huggingface.co/datasets/aditiPatodiya/code-llm-gguf-energy-per-solve/blob/642782db740960fe30e3b8f4a9b8e5d92217d411/README.md">Per-task energy measurements</a> · <a href="https://huggingface.co/spaces/aditiPatodiya/joulepick">Demo</a></p>
+
+</article>
+
+</main>
+<footer><div class="wrap spread"><span>© 2026 <a href="https://github.com/aditi-p31">Aditi Patodiya</a></span>
+<nav aria-label="Resources"><a href="https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3">Hugging Face ↗</a><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/releases/tag/v1.0.0">Release files</a><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/blob/main/NOTICE.md">Attribution</a></nav></div></footer>
+</body>
+</html>

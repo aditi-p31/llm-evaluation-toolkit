@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="../bar.css">
+  <link rel="icon" href="../mark.svg">
+  <link rel="canonical" href="https://aditi-p31.github.io/llm-evaluation-toolkit/quantcheck/">
+  <title>QuantCheck · Compare GGUF builds</title>
+  <meta name="description" content="Compare 327 archived GGUF builds on 15 HumanEval+ tasks and replay a synthetic release check for chat models.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="toolkit-bar"><a href="../">← All four tools</a><a href="../integration.html#quantcheck">Integration</a><a href="../evidence.html#quantcheck">Research</a></div>
+  <header>
+    <div class="wrap bar">
+      <strong class="brand">
+        <svg aria-hidden="true" viewBox="0 0 36 36" width="35" height="35" fill="none">
+          <path d="M25 25 32 32" stroke="#4033be" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="16.5" cy="16.5" r="14.5" fill="#4033be"/>
+          <path d="M9.5 17h4l3 5.5L23 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        QuantCheck
+      </strong>
+      <nav aria-label="Examples">
+        <button aria-controls="audit" aria-pressed="true" id="auditButton">GGUF audit</button>
+        <button aria-controls="chat" aria-pressed="false" id="chatButton">Text regression</button>
+      </nav>
+      <div class="repo"><a href="https://huggingface.co/spaces/aditiPatodiya/quantcheck/blob/main/GUIDE.md" target="_blank" rel="noopener">Walkthrough ↗</a>
+      <a href="https://github.com/aditi-p31/quantcheck" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>This interactive comparison needs JavaScript. The dataset and local checks are available from the links below.</noscript>
+    <section id="audit" aria-labelledby="auditTitle">
+      <h1 id="auditTitle">Compare GGUF builds</h1>
+      <p class="intro">Explore 327 files from the August 2026 audit. Pick two builds of the same model to see which coding tasks changed.</p>
+      <div class="presets" role="group" aria-label="Load a comparison">
+        <span>Examples</span>
+        <button id="collapse">Score collapse</button>
+        <button id="tie">Same score</button>
+        <button id="template">Template mismatch</button>
+      </div>
+      <div class="controls">
+        <label>Model variant
+          <select id="model"></select>
+        </label>
+        <label>A · Reference
+          <select id="left"></select>
+        </label>
+        <button id="swap" aria-label="Swap reference and candidate" title="Swap reference and candidate">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+            <path d="M3 8h17l-4-4m5 12H4l4 4"/>
+          </svg>
+        </button>
+        <label>B · Candidate
+          <select id="right"></select>
+        </label>
+      </div>
+      <p id="scope"></p>
+      <div class="figure">
+        <div class="scores" aria-live="polite" aria-atomic="true">
+          <div class="score" id="scoreA"></div>
+          <div class="score" id="scoreB"></div>
+        </div>
+        <div class="matrix">
+          <div class="matrix-title">
+            <h2>HumanEval+ <span>· Task ID</span></h2>
+            <p class="legend"><span class="ok">✓</span> Pass <span class="bad">×</span> Fail</p>
+          </div>
+          <div id="grid"></div>
+          <p id="delta" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+      <p id="explanation"></p>
+      <details>
+        <summary>File hashes and audit method</summary>
+        <div id="files"></div>
+        <p>These are author-run measurements on August 12, 2026 with Ollama 0.32.6, one RTX 4090, temperature 0 and seed 42. Each build used the same 15 tasks selected with Qwen models. A score below 9 flags a build for review. A full score covers all 164 HumanEval+ tasks, including the 15 screen tasks. Only 31 files have a full score.</p>
+        <p>The screen measures a specific file and serving setup. It cannot establish a file defect, rank model families or predict your workload. Tags can change. Check the SHA-256 against the file you use. For community files this digest identifies the download before Ollama rewrote it on import.</p>
+        <a href="https://huggingface.co/datasets/aditiPatodiya/quantcheck-audit" target="_blank" rel="noopener">Read the audit and follow-up results ↗</a>
+      </details>
+      <aside>
+        <h2>Check a model locally</h2>
+        <p><a href="https://huggingface.co/spaces/aditiPatodiya/quantcheck/blob/main/GUIDE.md#run-the-saved-examples-locally" target="_blank" rel="noopener">Download the saved examples</a> without the full study archives. From the QuantCheck repository root, use Python 3.9+ to verify the recorded 0/15 result offline.</p>
+        <pre><code>python3 harness/intoto.py verify-run examples/intoto/qwen2.5-coder-3b-instruct-q2_K</code></pre>
+        <p>The expected result is <code>review_required</code>. This verifies the author’s records without running model answers.</p>
+        <a href="https://github.com/aditi-p31/quantcheck#quick-start-with-a-local-code-model" target="_blank" rel="noopener">Run the code screen with your model ↗</a>
+      </aside>
+    </section>
+    <section id="chat" aria-labelledby="chatTitle" hidden>
+      <h1 id="chatTitle">Catch a hidden text regression</h1>
+      <p class="intro">Both synthetic support routers start at two passes out of three. Change the refund reply, grading rule or stop signals to see what blocks the release.</p>
+      <div class="controls chat-controls">
+        <label>Candidate refund reply
+          <select id="reply">
+            <option value="newline">"BILLING\n" · final newline</option>
+            <option value="clean">"BILLING" · clean</option>
+            <option value="wrong">"SHIPPING" · wrong queue</option>
+          </select>
+        </label>
+        <label>Refund rule for both builds
+          <select id="rule">
+            <option value="raw_one_of">raw_one_of · full reply</option>
+            <option value="exact">exact · trim outer whitespace</option>
+          </select>
+        </label>
+        <label>Candidate finish / native reason
+          <select id="finish">
+            <option value="stop">stop / end_turn</option>
+            <option value="length">length / max_tokens</option>
+            <option value="conflict">stop / max_tokens · conflict</option>
+          </select>
+        </label>
+      </div>
+      <div class="figure" aria-live="polite" aria-atomic="true">
+        <div id="decision"></div>
+        <table>
+          <caption class="sr">Synthetic service exports by task</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">Reference</th><th scope="col">Candidate</th><th scope="col">Outcome</th></tr></thead>
+          <tbody id="routes"></tbody>
+        </table>
+        <p id="reason"></p>
+      </div>
+      <p>The job requires at least two passes and no new failures. A matching reply can still fail if the model reached its token limit. Conflicting finish signals invalidate the export before grading.</p>
+      <aside>
+        <h2>Try the release job locally</h2>
+        <p>Run this related self-test with Python 3.9+ from the QuantCheck repository root. It verifies a wrong queue, a correction and a stale export without a model or network connection.</p>
+        <pre><code>python3 -IB examples/text/ci/demo.py</code></pre>
+        <p>The self-test exits 0 when it reproduces the expected decisions. Use <code>check.py</code> in CI for the actual release exit code and JUnit report.</p>
+        <a href="https://github.com/aditi-p31/quantcheck/tree/main/examples/text/ci" target="_blank" rel="noopener">Compare your service exports ↗</a>
+        <a href="https://github.com/aditi-p31/quantcheck/tree/main/examples/text" target="_blank" rel="noopener">Test a local chat model ↗</a>
+        <a href="https://github.com/aditi-p31/quantcheck/tree/8ca4a08093b799b030219fee09cc525c8c3d7edb/examples/text#convert-saved-chat-completions" target="_blank" rel="noopener">Convert saved chat completions ↗</a>
+      </aside>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>All comparisons use bundled results. This page runs no models, executes no answers and sends no inputs.</p>
+    <p>Audit adapted from <a href="https://huggingface.co/datasets/aditiPatodiya/quantcheck-audit" target="_blank" rel="noopener">QuantCheck data</a> by <a href="https://huggingface.co/aditiPatodiya" target="_blank" rel="noopener">Aditi Patodiya</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://arxiv.org/abs/2609.05881" target="_blank" rel="noopener">Paper ↗</a> · <a href="https://github.com/aditi-p31/quantcheck" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3" target="_blank" rel="noopener">More tools ↗</a></p>
+  </footer>
+</body>
+</html>

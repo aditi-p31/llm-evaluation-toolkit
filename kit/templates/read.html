@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>{{ title }} · Offline evaluation</title>
+<style>
+:root{--accent:{{ color }};--ink:#142435;--muted:#506070;--line:#dce3e9;--soft:#f3f6f8;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.55 system-ui,sans-serif;background:#fff;overflow-wrap:anywhere}
+header,main,footer{width:min(100% - 2.25rem,850px);margin:auto}
+header,footer,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+header{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.brand{font-size:18px;font-weight:750;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.mark{border:5px double white;background:var(--accent);outline:2px solid var(--accent);width:20px;height:20px;border-radius:5px;transform:rotate(-8deg)}
+main{padding:2.1rem 0 2.5rem}nav{display:flex;gap:1.2rem;align-items:center;font-size:14px;flex-wrap:wrap}
+h1,h2,h3{line-height:1.16;letter-spacing:-.04em;margin:0 0 .7rem}h1{font-size:clamp(2rem,4.8vw,2.65rem);max-width:24em}h2{font-size:1.48rem;margin-top:2rem}
+p{margin:.75rem 0}ol,ul{padding-left:1.4rem}li+li{margin-top:.55rem}a{color:var(--accent);font-weight:600;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #cb7720;outline-offset:3px}
+.kicker{color:var(--accent);font:700 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.primary,button{display:inline-block;background:var(--accent);color:white;padding:.55rem .85rem;border:0;border-radius:7px;text-decoration:none;font-size:.91rem;font-weight:650;cursor:pointer;font-family:inherit}
+.primary:hover,button:hover{filter:brightness(.9)}.launch{margin:1.2rem 0 1.85rem;border-left:4px solid var(--accent);padding:.75rem 1rem;background:var(--soft)}
+small,footer{color:var(--muted);font-size:.87rem}code{font: .9em/1.55 var(--mono);background:#ecf0f5;padding:.08rem .2rem;border-radius:4px}
+pre{background:#122538;color:#effcff;border-radius:9px;padding:1rem;overflow:auto;position:relative}
+pre code{background:none;padding:0;display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px}
+.copier{background:#28455b;display:block;margin:0 0 .6rem auto;font-size:.76rem;padding:.33rem .66rem}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:15px}
+th,td{text-align:left;padding:.67rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}th{background:var(--soft)}
+#review{margin-top:2.5rem;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:clamp(.9rem,3vw,1.5rem)}
+#review h2{margin:0}label{display:block;font-size:.94rem;font-weight:650;margin:1rem 0 .25rem}textarea,input,select{display:block;width:100%;font:inherit;border-radius:5px;border:1px solid #899ca9;padding:.65rem .8rem;color:var(--ink);background:#fff;min-width:0}
+textarea{resize:vertical;min-height:5rem}select{max-width:100%}.row>*{flex:1 1 230px}.row{gap:.4rem 1.1rem}#save{margin:1.2rem 0 .25rem}#status{display:block;color:var(--accent);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:1rem 0 2.5rem}
+@media(max-width:540px){nav{gap:1rem}header{padding:1rem 0}main{padding:1.5rem 0}table{font-size:.85rem}th,td{padding:.4rem}body{font-size:15px}}
+@media print{header,button,.launch,footer,nav{display:none}pre{background:#fff;color:#000;border:1px solid #ccc}#review{break-before:page}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span aria-hidden="true" class="mark"></span>{{ title }}</div><nav><a href="#trial">Instructions</a><a href="#review">Private notes</a><a href="SOURCES.md">Sources</a></nav></header>
+<main>
+<div class="kicker">Offline trial &nbsp; / &nbsp; {{ kind }}</div>
+<h1>{{ heading }}</h1>
+<div class="launch row"><div><b>Try the example without installing anything.</b><br><small>All trial files are included. Skip download links in the demo and use Back to return to these commands.</small></div><div style="flex:0 0 auto"><a class="primary" href="browser/index.html">Open offline demo →</a></div></div>
+<article id="trial">
+<p>Run the commands from the <strong>{{ slug }}</strong> folder on macOS or Linux. We tested the exercises on Python 3.9 and 3.12.</p>
+{{ body|safe }}
+</article>
+<section id="review" aria-labelledby="reviewtitle">
+<h2 id="reviewtitle">Private decision notes</h2>
+<p>{{ prompt }}</p>
+<small>Optional. Nothing is sent or saved automatically by this page. Exclude private text, identifiers and secrets. Store any download in an approved location.</small>
+<form id="notes" autocomplete="off">
+<div class="row">
+<div><label for="kind">Type of run</label><select id="kind" name="Type of run"><option>Example or rehearsal</option><option>Team workload</option></select></div>
+<div><label for="date">Run date</label><input id="date" name="Run date" type="date" required></div>
+</div>
+<label for="before">Before the check, what would you have decided?</label>
+<textarea id="before" name="Prior decision and acceptance criteria" spellcheck="false" required></textarea>
+<label for="observed">What did you observe and independently confirm?</label>
+<textarea id="observed" name="Observed result, limitations and checks" spellcheck="false" required></textarea>
+<div class="row">
+<div><label for="outcome">Effect on the decision</label><select id="outcome" name="Decision" required><option value="">Select an outcome</option><option>Changed</option><option>Unchanged</option><option>Unresolved</option><option>Unable to complete</option><option>Practice only</option></select></div>
+<div><label for="time">Total review time in minutes</label><input id="time" name="Total minutes" type="number" step="any" min="0"></div>
+</div>
+<label for="action">What happened next? Include any outside help.</label>
+<textarea id="action" name="Action, assistance and follow-up" spellcheck="false"></textarea>
+<button type="submit" id="save">Download my notes</button>
+<output id="status" aria-live="polite"></output>
+</form>
+</section>
+</main>
+<footer><span>Aditi Patodiya · {{ title }} · <a href="{{ url }}">{{ sha[:9] }}</a></span><a href="SHA256SUMS">File checksums</a></footer>
+<script>
+"use strict";
+const noteForm=document.getElementById("notes");
+const dateBox=document.getElementById("date");
+const today=new Date();
+dateBox.value=new Date(today.valueOf()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+noteForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const record=["{{ title }} · Private review","Guide based on {{ sha }}","This document records the reviewer’s account. It does not verify a run."];
+  for(const [key,value] of new FormData(noteForm)) record.push(key+"\n"+(String(value).trim()||"Unrecorded"));
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([record.join("\n\n")+"\n"],{type:"text/plain;charset=utf-8"}));
+  link.download="{{ slug }}-review-"+dateBox.value+".txt";
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+  document.getElementById("status").textContent="Download requested. Check the saved file before closing this page.";
+});
+document.querySelectorAll("pre").forEach(pre=>{
+  const button=document.createElement("button");
+  button.type="button";button.className="copier";button.textContent="Copy command";
+  const code=pre.querySelector("code");
+  button.onclick=async()=>{
+    try{await navigator.clipboard.writeText(code.textContent.trimEnd());button.textContent="Copied";}
+    catch{const range=document.createRange();range.selectNodeContents(code);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);button.textContent="Selection ready to copy";}
+    setTimeout(()=>{button.textContent="Copy command"},2600);
+  };
+  pre.prepend(button);
+});
+</script>
+</body>
+</html>

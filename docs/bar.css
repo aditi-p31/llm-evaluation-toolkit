@@ -1,0 +1,5 @@
+.toolkit-bar{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;padding:11px max(14px,calc(50% - 560px));background:#122834;color:white;font:600 14px/1.5 system-ui,sans-serif}
+.toolkit-bar a,.toolkit-bar a:visited{color:#fff!important;text-decoration:none;font:inherit;letter-spacing:normal;background:none}
+.toolkit-bar a:first-child{margin-right:auto;color:#b7f7d9!important}
+.toolkit-bar a:hover,.toolkit-bar a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:420px){.toolkit-bar{gap:12px;font-size:13px;padding:10px 12px}}

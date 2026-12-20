@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="../bar.css">
+  <link rel="icon" href="../mark.svg">
+  <link rel="canonical" href="https://aditi-p31.github.io/llm-evaluation-toolkit/joulepick/">
+  <title>JoulePick · Compare two code models</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="study.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+  <div class="toolkit-bar"><a href="../">← All four tools</a><a href="../integration.html#joulepick">Integration</a><a href="../evidence.html#joulepick">Research</a></div>
+  <header>
+    <div class="page heading">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="9" fill="#143d31"/>
+          <path d="M19 4 8 19h8l-1 11 12-16h-9z" fill="#cbf68d"/>
+        </svg>
+        JoulePick
+      </div>
+      <a href="../integration.html#joulepick">Run a private trial</a>
+    </div>
+  </header>
+  <main class="page">
+    <h1>Which coding tasks change?</h1>
+    <p class="intro">Compare any two of 24 Qwen2.5-Coder GGUF files on the same 542 EvalPlus tasks. This viewer uses recorded results from one MacBook Air M2.</p>
+    <noscript>Enable JavaScript to select files and inspect task IDs. The integration guide also works without it.</noscript>
+    <section id="experiment" aria-label="Compare two files" hidden>
+      <div class="controls">
+        <label>File A · Baseline<select id="file-a"></select></label>
+        <button id="swap" type="button"><span aria-hidden="true">⇄</span> Swap</button>
+        <label>File B · Alternative<select id="file-b"></select></label>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <div role="status" aria-atomic="true" class="sr" id="message"></div>
+      <p id="problem" hidden>Choose two different files to compare.</p>
+      <div id="results">
+        <section class="summary" aria-labelledby="changes">
+          <div>
+            <p class="eyebrow">Switching from A to B</p>
+            <h2 id="changes"><span id="changed"></span> of 542 tasks change outcome</h2>
+            <div class="deltas">
+              <div><strong id="delta"></strong><span>Tasks solved</span></div>
+              <div><strong id="percent"></strong><span>Energy per solve</span></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr">Study measurements for the two files</caption>
+              <thead><tr><th scope="col">File</th><th scope="col">Listed GB</th><th scope="col">Solved</th><th scope="col">J/solve</th></tr></thead>
+              <tbody id="files"></tbody>
+            </table>
+            <p>J/solve includes energy from failed attempts. The percentage uses A as the baseline.</p>
+          </div>
+        </section>
+        <section aria-labelledby="map-title">
+          <h2 id="map-title">How the two files overlap</h2>
+          <p>Each square is one task, in task ID order within each dataset.</p>
+          <ul id="legend" aria-label="Task outcomes"></ul>
+          <div id="map" aria-hidden="true"></div>
+        </section>
+        <section class="inspect" aria-labelledby="inspect-title">
+          <div class="inspect-title">
+            <h2 id="inspect-title">Solved by just one file</h2>
+            <label class="filter"><span class="sr">Filter task IDs</span>
+              <input id="filter" type="search" placeholder="Filter task IDs" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <div class="tools">
+            <p id="matches" role="status" aria-atomic="true"></p>
+            <button type="button" id="expand" aria-expanded="false" aria-controls="lists">Expand lists</button>
+          </div>
+          <div class="columns" id="lists">
+            <section class="list">
+              <h3 id="left-title"><i class="left" aria-hidden="true"></i>A only <span id="left-file"></span></h3>
+              <ul id="left" tabindex="0" aria-labelledby="left-title"></ul>
+            </section>
+            <section class="list">
+              <h3 id="right-title"><i class="right" aria-hidden="true"></i>B only <span id="right-file"></span></h3>
+              <ul id="right" tabindex="0" aria-labelledby="right-title"></ul>
+            </section>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="notes" aria-labelledby="limits">
+      <h2 id="limits">What the comparison covers</h2>
+      <p>Joules per solve equals total energy above idle on the CPU, GPU and memory rails across all attempts divided by the number of tasks solved. Listed GB is the file size reported by Ollama. Check memory needs separately.</p>
+      <p>This single study run cannot establish equivalent quality or savings on another system. Test both files on your own workload and hardware. The page runs locally with no uploads or live measurements.</p>
+    </section>
+  </main>
+  <footer class="page">
+    <p>Adapted from <a href="https://huggingface.co/datasets/aditiPatodiya/code-llm-gguf-energy-per-solve" target="_blank" rel="noopener noreferrer">Aditi Patodiya’s study data</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. This viewer groups the recorded outcomes by task and computes pairwise differences.</p>
+    <nav aria-label="Online sources">
+      <a href="https://arxiv.org/abs/2611.17605" target="_blank" rel="noopener noreferrer">Paper</a>
+      <a href="https://github.com/aditi-p31/joulepick/tree/2f652e405de6e27cbd5a62cc1a6c4f6b90f50859/src/joulepick/data" target="_blank" rel="noopener noreferrer">Source files</a>
+      <a href="https://huggingface.co/spaces/aditiPatodiya/joulepick" target="_blank" rel="noopener noreferrer">Online explorer</a>
+    </nav>
+  </footer>
+</body>
+</html>

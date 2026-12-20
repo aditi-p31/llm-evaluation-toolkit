@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Try one change with your team · LLM Reliability &amp; Efficiency Toolkit</title>
+<meta name="description" content="Explore cached LLM responses, model regressions, conflicting coding instructions and energy per solved task. Try four browser demos or run offline.">
+<meta name="author" content="Aditi Patodiya">
+<meta property="og:title" content="Try one change with your team">
+<meta property="og:description" content="Explore cached LLM responses, model regressions, conflicting coding instructions and energy per solved task. Try four browser demos or run offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aditi-p31.github.io/llm-evaluation-toolkit/integration.html">
+<link rel="canonical" href="https://aditi-p31.github.io/llm-evaluation-toolkit/integration.html">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap spread">
+<a class="identity" href="./"><img width="34" height="34" alt="" src="mark.svg">LLM Evaluation Toolkit</a>
+<nav aria-label="Main">
+<a href="./">Tools</a>
+<a aria-current="page" href="integration.html">Integration</a>
+<a href="evidence.html">Research</a>
+<a href="https://github.com/aditi-p31/llm-evaluation-toolkit">GitHub ↗</a>
+</nav>
+</div></header>
+<main class="wrap" id="main">
+
+<article class="page">
+<p class="eyebrow">Integration guide</p>
+<h1>Try one change with your team</h1>
+<p>Pick a pending decision. Write down what your usual review would recommend, what must keep working and what would change your mind. Run the matching exercise first, then try the check privately with your own inputs.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Your decision</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roll out a change to a serving stack</td>
+<td><a href="#cachecheck">CacheCheck</a></td>
+</tr>
+<tr>
+<td>Replace a model behind a text service</td>
+<td><a href="#quantcheck">QuantCheck</a></td>
+</tr>
+<tr>
+<td>Merge changes to coding-agent instructions</td>
+<td><a href="#context-clash">Context Clash</a></td>
+</tr>
+<tr>
+<td>Switch model files to save energy</td>
+<td><a href="#joulepick">JoulePick</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="set-up-the-examples">Set up the examples</h2>
+<p>Download <a href="https://github.com/aditi-p31/llm-evaluation-toolkit/releases/download/v1.0.0/Four-tool-trial.zip">Four-tool-trial.zip</a> and compare its SHA-256 with the trusted <a href="https://github.com/aditi-p31/llm-evaluation-toolkit/releases/download/v1.0.0/SHA256SUMS">release checksums</a>. Extract the full folder and open <code>START.html</code> for the offline demos.</p>
+<p>For the commands below, start in the extracted <code>Four-tool-trial</code> folder with a POSIX shell and Python 3.9 or newer. The examples use bundled data and need no network, GPU or additional packages. If you downloaded a single kit, follow the commands in its own <code>START.html</code>. Use the linked project instructions for live checks.</p>
+<div class="section-title"><h2 id="cachecheck">CacheCheck</h2><a href="cachecheck/">Try CacheCheck <span aria-hidden="true">→</span></a></div>
+<pre><code class="language-sh">(cd cachecheck &amp;&amp; python3 -IB cachecheck/examples/answer_key/rehearse.py)
+</code></pre>
+<p><strong>Expect</strong> three synthetic jobs. The corrected responses pass. A new error blocks a release even though warm accuracy stays at 9/10. A cache hit on a cold control invalidates the comparison before it writes JUnit. The rehearsal succeeds when all three cases behave as expected.</p>
+<p><strong>For a release</strong>, freeze the answer key and run each question in warm, cold, cold, warm order on both builds. Use <a href="https://github.com/aditi-p31/cache-divergence-study/blob/7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job">the trusted collector</a> with independent serving records for both builds. Require process exit 0, a fresh JSON result with <code>exit_code</code> 0 and <code>both_traces_checked</code> set to boolean <code>true</code>. Hold on missing evidence. A repeated response alone cannot tell you whether a cache hit occurred.</p>
+<div class="section-title"><h2 id="quantcheck">QuantCheck</h2><a href="quantcheck/">Try QuantCheck <span aria-hidden="true">→</span></a></div>
+<pre><code class="language-sh">(cd quantcheck &amp;&amp; sh trial.sh)
+</code></pre>
+<p><strong>Expect</strong> the first job to exit 1 and the corrected job to pass. In the synthetic router, a new trailing newline breaks an exact label even though another task recovers. The script deliberately continues past the first failure.</p>
+<p><strong>For a release</strong>, <a href="https://github.com/aditi-p31/quantcheck/blob/8ca4a08093b799b030219fee09cc525c8c3d7edb/examples/text/README.md#convert-saved-chat-completions">convert both sets of saved chat completions</a>. The example adapter handles one non-streaming choice per single-turn request. Use <code>raw_one_of</code> when the consumer treats whitespace as significant. Give <a href="https://github.com/aditi-p31/quantcheck/blob/8ca4a08093b799b030219fee09cc525c8c3d7edb/examples/text/ci/README.md#use-your-own-exports">the CI job</a> protected task and export hashes, expected model names and a pass threshold. Propagate every nonzero exit.</p>
+<div class="section-title"><h2 id="context-clash">Context Clash</h2><a href="context-clash/">Try Context Clash <span aria-hidden="true">→</span></a></div>
+<pre><code class="language-sh">(cd context-clash &amp;&amp; python3 -ISB examples/replay_package.py downloads/v0.4.0/context-clash-review.pyz)
+</code></pre>
+<p><strong>Expect</strong> one finding for a missing script, zero for equivalent aliases and one when only one script has a setup hook. These are review candidates. The <code>any</code> setting returns 1, 0 and 1 respectively. The <code>strong</code> setting returns 0 for all three.</p>
+<p><strong>For a pull request</strong>, start with the <a href="https://github.com/aditi-p31/context-clash/blob/f5ee065024311a95ada6f2a0ac26957763d71998/docs/action.md#add-the-check">advisory Action</a> if reviewers can see repository paths. Include relevant package manifests in path filters. Check scan completeness and read both instructions in their working directories. A quiet scan can miss conflicts. Keep full CLI output private because it can include ignored files and guide text.</p>
+<div class="section-title"><h2 id="joulepick">JoulePick</h2><a href="joulepick/">Try JoulePick <span aria-hidden="true">→</span></a></div>
+<pre><code class="language-sh">(cd joulepick &amp;&amp; python3 -ISB examples/paired_csv.py src/joulepick/data/p1_per_task_energy.csv 3b_q5_K_M 3b_q4_K_M 542)
+</code></pre>
+<p><strong>Expect</strong> 20 tasks solved only by the first file and 19 only by the second. The command reads a recorded study. It makes no measurements on your hardware.</p>
+<p><strong>For a model choice</strong>, compare repeated runs on the same hardware and task set. Use <a href="https://github.com/aditi-p31/joulepick/blob/2f652e405de6e27cbd5a62cc1a6c4f6b90f50859/README.md#export-a-saved-run-for-review">the source export workflow</a> with the collector’s original receipt obtained separately. Require exit 0 and <code>receipt_checked</code> set to boolean <code>true</code>. Check critical task losses, score coverage, meter scope and peak memory before choosing a file.</p>
+<h2 id="record-the-outcome">Record the outcome</h2>
+<p>Keep a private note of the revision, time spent, confirmed findings, false alarms, unresolved questions and final decision. If you repeat the check, record why. A failed setup or an unchanged decision can be useful too.</p>
+<p><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/issues/new?template=pilot.yml">Optional public feedback</a> is for details you are authorized to publish. Keep private notes, prompts, reports and logs off GitHub.</p>
+
+</article>
+
+</main>
+<footer><div class="wrap spread"><span>© 2026 <a href="https://github.com/aditi-p31">Aditi Patodiya</a></span>
+<nav aria-label="Resources"><a href="https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3">Hugging Face ↗</a><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/releases/tag/v1.0.0">Release files</a><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/blob/main/NOTICE.md">Attribution</a></nav></div></footer>
+</body>
+</html>

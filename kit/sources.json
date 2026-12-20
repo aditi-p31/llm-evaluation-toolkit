@@ -1,0 +1,252 @@
+{
+  "cachecheck": {
+    "source": {
+      "url": "https://github.com/aditi-p31/cache-divergence-study",
+      "commit": "7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e",
+      "files": [
+        "CITATION.cff",
+        "LICENSE",
+        "cachecheck/CHANGELOG.md",
+        "cachecheck/EVALUATION.md",
+        "cachecheck/LICENSE",
+        "cachecheck/README.md",
+        "cachecheck/cachecheck.py",
+        "cachecheck/compare.py",
+        "cachecheck/evaluation.py",
+        "cachecheck/examples/answer_key/COLLECT.md",
+        "cachecheck/examples/answer_key/Decision-note.md",
+        "cachecheck/examples/answer_key/README.md",
+        "cachecheck/examples/answer_key/check.py",
+        "cachecheck/examples/answer_key/demo.py",
+        "cachecheck/examples/answer_key/example/baseline.jsonl",
+        "cachecheck/examples/answer_key/example/candidate.jsonl",
+        "cachecheck/examples/answer_key/example/plan.jsonl",
+        "cachecheck/examples/answer_key/example/settings.json",
+        "cachecheck/examples/answer_key/pair/README.md",
+        "cachecheck/examples/answer_key/pair/check_pair.py",
+        "cachecheck/examples/answer_key/pair/cold.json",
+        "cachecheck/examples/answer_key/pair/warm.json",
+        "cachecheck/examples/answer_key/rehearse.py",
+        "cachecheck/examples/answer_key/test_job.py",
+        "cachecheck/examples/answer_key/test_traces.py",
+        "cachecheck/examples/answer_key/verify_traces.py",
+        "cachecheck/examples/ci_gate.py",
+        "cachecheck/examples/conversations_example.jsonl",
+        "cachecheck/examples/gsm8k-500.csv",
+        "cachecheck/examples/llamacpp_eval.py",
+        "cachecheck/examples/numeric.jsonl",
+        "cachecheck/examples/qwen2.5-3b-q4km_metal_b12138.json",
+        "cachecheck/examples/recorded_chat/README.md",
+        "cachecheck/examples/recorded_chat/demo.py",
+        "cachecheck/examples/recorded_chat/recorded_chat.py",
+        "cachecheck/examples/recorded_chat/test_conversion.py",
+        "cachecheck/examples/recorded_chat/test_recorded_chat_cli.py",
+        "cachecheck/examples/replay.py",
+        "cachecheck/examples/score_gate.py",
+        "cachecheck/examples/scored-pairs.md",
+        "cachecheck/examples/scored_pairs.py",
+        "cachecheck/pyproject.toml",
+        "cachecheck/scripts/check_install.py",
+        "cachecheck/test_cachecheck.py",
+        "cachecheck/test_ci_gate.py",
+        "cachecheck/test_compare.py",
+        "cachecheck/test_evaluation.py",
+        "cachecheck/test_llamacpp_eval.py",
+        "cachecheck/test_rehearse.py",
+        "cachecheck/test_replay.py",
+        "cachecheck/test_score_gate.py"
+      ]
+    },
+    "space": {
+      "url": "https://huggingface.co/spaces/aditiPatodiya/cachecheck",
+      "commit": "c768096824e798a15a8e75b6d340f77afc700bbe",
+      "files": [
+        "GUIDE.md",
+        "LICENSE",
+        "README.md",
+        "app.js",
+        "index.html",
+        "style.css",
+        "trials.js"
+      ]
+    },
+    "trial": [
+      "SOURCES.md",
+      "START.md"
+    ],
+    "page": {
+      "title": "CacheCheck",
+      "color": "#006355",
+      "kind": "Serving",
+      "heading": "Will a cache change break a correct answer?",
+      "prompt": "Record warm and cold losses, the status of both traces and what prompted the final decision."
+    }
+  },
+  "quantcheck": {
+    "source": {
+      "url": "https://github.com/aditi-p31/quantcheck",
+      "commit": "8ca4a08093b799b030219fee09cc525c8c3d7edb",
+      "files": [
+        "CITATION.cff",
+        "LICENSE",
+        "LICENSE-DATA",
+        "README.md",
+        "examples/ci/README.md",
+        "examples/ci/review.py",
+        "examples/intoto/qwen2.5-coder-3b-instruct-q2_K/README.md",
+        "examples/intoto/qwen2.5-coder-3b-instruct-q2_K/generations.jsonl",
+        "examples/intoto/qwen2.5-coder-3b-instruct-q2_K/run_record.json",
+        "examples/intoto/qwen2.5-coder-3b-instruct-q2_K/scored.json",
+        "examples/intoto/qwen2.5-coder-3b-instruct-q2_K/statement.json",
+        "examples/text/CONTRACT.md",
+        "examples/text/README.md",
+        "examples/text/ci/README.md",
+        "examples/text/ci/check.py",
+        "examples/text/ci/demo.py",
+        "examples/text/ci/fixed.jsonl",
+        "examples/text/ci/reference.jsonl",
+        "examples/text/ci/regression.jsonl",
+        "examples/text/ci/tasks.jsonl",
+        "examples/text/demo.py",
+        "examples/text/from_chat.py",
+        "examples/text/tasks.jsonl",
+        "harness/audit.py",
+        "harness/check_digests.py",
+        "harness/compare_fp16.py",
+        "harness/deepseek_native.py",
+        "harness/fullrun.py",
+        "harness/gguf_meta.py",
+        "harness/hf_audit.py",
+        "harness/intoto.py",
+        "harness/mac_night.py",
+        "harness/run_hf_list.py",
+        "harness/score_smoke.py",
+        "harness/screen_intoto.py",
+        "harness/text_checks.py",
+        "harness/text_screen.py",
+        "smoke_suite_v1.json"
+      ]
+    },
+    "space": {
+      "url": "https://huggingface.co/spaces/aditiPatodiya/quantcheck",
+      "commit": "1f7fc625ad9a63260b28f06e2a48c837c640cbe7",
+      "files": [
+        "GUIDE.md",
+        "LICENSE",
+        "README.md",
+        "app.js",
+        "data.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    "trial": [
+      "SOURCES.md",
+      "START.md",
+      "sample/fixed.jsonl",
+      "sample/reference.jsonl",
+      "sample/regression.jsonl",
+      "sample/tasks.jsonl",
+      "trial.sh"
+    ],
+    "page": {
+      "title": "QuantCheck",
+      "color": "#4538b5",
+      "kind": "Model evaluation",
+      "heading": "Did the update break a routing rule?",
+      "prompt": "Record any newly failed task, the applicable rule and how the team verified the regression."
+    }
+  },
+  "context-clash": {
+    "source": {
+      "url": "https://github.com/aditi-p31/context-clash",
+      "commit": "f5ee065024311a95ada6f2a0ac26957763d71998",
+      "files": [
+        "CITATION.cff",
+        "LICENSE",
+        "downloads/v0.4.0/context-clash-review.pyz",
+        "examples/replay_package.py"
+      ]
+    },
+    "space": {
+      "url": "https://huggingface.co/spaces/aditiPatodiya/context-clash",
+      "commit": "84125287083c9cdb416cc5556e5e5b73da46a0a1",
+      "files": [
+        "GUIDE.md",
+        "LICENSE",
+        "README.md",
+        "app.js",
+        "checker.js",
+        "index.html",
+        "style.css"
+      ]
+    },
+    "trial": [
+      "SOURCES.md",
+      "START.md"
+    ],
+    "page": {
+      "title": "Context Clash",
+      "color": "#a33912",
+      "kind": "Coding agents",
+      "heading": "Do two guides still run the same tests?",
+      "prompt": "Note the intended directory, whether the instructions actually conflict and the review outcome."
+    }
+  },
+  "joulepick": {
+    "source": {
+      "url": "https://github.com/aditi-p31/joulepick",
+      "commit": "2f652e405de6e27cbd5a62cc1a6c4f6b90f50859",
+      "files": [
+        "CITATION.cff",
+        "LICENSE",
+        "README.md",
+        "docs/repeats.md",
+        "examples/paired_csv.py",
+        "examples/repeat_demo.py",
+        "examples/score.Dockerfile",
+        "src/joulepick/__init__.py",
+        "src/joulepick/__main__.py",
+        "src/joulepick/analyze.py",
+        "src/joulepick/cli.py",
+        "src/joulepick/data/NOTICE.md",
+        "src/joulepick/data/p1_expected.json",
+        "src/joulepick/data/p1_listed_gb.json",
+        "src/joulepick/data/p1_per_task_energy.csv",
+        "src/joulepick/energy.py",
+        "src/joulepick/mockollama.py",
+        "src/joulepick/ollama.py",
+        "src/joulepick/p1check.py",
+        "src/joulepick/power.py",
+        "src/joulepick/repeats.py",
+        "src/joulepick/report.py",
+        "src/joulepick/runner.py",
+        "src/joulepick/scoring.py",
+        "src/joulepick/select.py",
+        "src/joulepick/tasks.py",
+        "tests/__init__.py",
+        "tests/test_fresh_report.py"
+      ]
+    },
+    "space": {
+      "url": "https://huggingface.co/spaces/aditiPatodiya/joulepick",
+      "commit": "ecf082fe4cda30e97ddfaa15000ffb1f7d0b5cc4",
+      "files": []
+    },
+    "trial": [
+      "SOURCES.md",
+      "START.md",
+      "browser/index.html",
+      "browser/study.js",
+      "browser/style.css",
+      "browser/view.js"
+    ],
+    "page": {
+      "title": "JoulePick",
+      "color": "#235687",
+      "kind": "Energy and quality",
+      "heading": "Which tasks would you lose to save energy?",
+      "prompt": "Record the meter scope, tasks gained or lost, and whether the alternative meets capacity and quality limits."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the toolkit for its software and the corresponding paper and dataset for study results. See guides/evidence.md."
+type: software
+title: "LLM Reliability & Efficiency Toolkit"
+authors:
+  - family-names: Patodiya
+    given-names: Aditi
+    orcid: "https://orcid.org/0009-0002-3162-4863"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/aditi-p31/llm-evaluation-toolkit"
+url: "https://aditi-p31.github.io/llm-evaluation-toolkit/"
