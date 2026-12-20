@@ -10,7 +10,9 @@ The four studies answer different questions. Use the figures below to choose a c
 
 A changed trajectory can still solve the task. The [release exercise](integration.md#cachecheck) uses a synthetic answer key to show how to test correctness separately.
 
-[Paper · arXiv 2609.04748](https://arxiv.org/abs/2609.04748) · [Sweep data and methods](https://huggingface.co/datasets/aditiPatodiya/cache-divergence-llm-serving/blob/be21f7bd24be2f63848c1bdac5d835d173cdde45/README.md) · [Demo](https://huggingface.co/spaces/aditiPatodiya/cachecheck)
+Aditi Patodiya, “Same Request, Different Answer: Quantization Amplifies Cache-Induced Divergence in LLM Serving”, *IEEE Access*, vol. 14, pp. 171967–171984, 2026.
+
+[IEEE Access article](https://doi.org/10.1109/ACCESS.2026.3749922) · [Accepted manuscript on arXiv](https://arxiv.org/abs/2609.04748v3) · [Sweep data and methods](https://huggingface.co/datasets/aditiPatodiya/cache-divergence-llm-serving/blob/be21f7bd24be2f63848c1bdac5d835d173cdde45/README.md) · [Demo](https://huggingface.co/spaces/aditiPatodiya/cachecheck)
 
 ## QuantCheck
 
