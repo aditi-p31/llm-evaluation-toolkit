@@ -1,6 +1,6 @@
 # LLM Reliability & Efficiency Toolkit
 
-**[Try four interactive demos](https://aditi-p31.github.io/llm-evaluation-toolkit/)** · [Download the offline toolkit](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.1.0/Four-tool-trial.zip) · [Read the studies](guides/evidence.md)
+**[Try four interactive demos](https://aditi-p31.github.io/llm-evaluation-toolkit/)** · [Download the offline toolkit](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.2.0/Four-tool-trial.zip) · [Read the studies](guides/evidence.md)
 
 Two models finish one task apart. Would you switch? In one [recorded comparison](guides/evidence.md#joulepick), the smaller file used 31.4% less energy per solve, gained 19 tasks and lost 20. You can inspect exactly which tasks changed.
 
@@ -13,11 +13,13 @@ Choose a question below. Each demo runs in your browser with recorded or synthet
 | Would two coding agents following different guides run the same tests? | [Context Clash](https://aditi-p31.github.io/llm-evaluation-toolkit/context-clash/) | [Review a pull request](guides/integration.md#context-clash) |
 | Which tasks would we lose to save energy? | [JoulePick](https://aditi-p31.github.io/llm-evaluation-toolkit/joulepick/) | [Review a measured run](guides/integration.md#joulepick) |
 
-### CacheCheck 0.6.0
+### CacheCheck 0.7.0
+
+[Check a shortlist or a support queue](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#study). In one price trial, three of eight paired rankings changed. The winner never changed, but the top-two set changed three times. In a routing example, a model repeatedly sent one ticket to the wrong team. Check correctness as well as agreement before a rollout.
 
 [Change the request order](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#order) in 64 recorded local observations. One price question disagreed across cache settings on three of four passes when it ran first and on all four passes when it ran second. Even a first request for a question can reuse a shared prefix.
 
-[Explore a cold restart](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#replay) with synthetic chat responses, then [try the command-line checks](guides/integration.md#cachecheck). The examples also cover repeated rankings, categorical outcomes and matched controls. [Get the CacheCheck ZIP](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.1.0/cachecheck.zip) or [install the published package](https://pypi.org/project/llm-cachecheck/0.6.0/).
+[Explore a cold restart](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#replay) with synthetic chat responses, then [try the command-line checks](guides/integration.md#cachecheck). The examples also cover repeated rankings, categorical outcomes and matched controls. [Get the CacheCheck ZIP](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.2.0/cachecheck.zip) or [install the published package](https://pypi.org/project/llm-cachecheck/0.7.0/).
 
 ## Run a trial privately
 
@@ -33,7 +35,7 @@ Follow the [source build](kit/README.md#rebuild-from-source) and [verify all fiv
 
 ```sh
 python3 -m pip install -r kit/requirements.txt
-python3 site/build.py docs/downloads/v1.1.0
+python3 site/build.py docs/downloads/v1.2.0
 ```
 
 The builder verifies each archive against the pinned checksums, recomputes the home page comparison from the serial observations and generates the static site in `docs/`. For freshly built archives, pass the output directory instead.

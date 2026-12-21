@@ -45,7 +45,7 @@
 <article class="card {{ app.slug }}" id="{{ app.slug }}">
 <div class="spread"><h2>{{app.icon|safe}}{{ app.title }}</h2><span class="tag">{{ app.area }}</span></div>
 <h3>{{app.question}}</h3>
-<p>{{app.description}}{% if app.slug == 'cachecheck' %} Test <a href="cachecheck/#order">request order</a> or <a href="cachecheck/#replay">replay a cold restart</a>.{% endif %}</p>
+<p>{% if app.slug == 'cachecheck' %}<a href="cachecheck/#study">Check routing and shortlists</a>, test <a href="cachecheck/#order">request order</a> or <a href="cachecheck/#replay">replay a cold restart</a>.{% else %}{{app.description}}{% endif %}</p>
 <div class="actions">
 <a class="button" aria-label="Open {{ app.title }} demo" href="{{ app.slug }}/">Open demo <span aria-hidden="true">→</span></a>
 <a aria-label="Run {{app.title}} locally" href="integration.html#{{app.slug}}">Run locally</a>
@@ -61,27 +61,39 @@
 <section class="order-study cachecheck" aria-labelledby="order-title">
 <div>
 <p class="eyebrow">CacheCheck · Recorded example</p>
-<h2 id="order-title">Can a first request already be warm?</h2>
-<p>A costs 18, B costs 6 and C costs 10. The correct order by price is BCA. Move this question after one with a shared prefix and check how many tokens the model reused.</p>
-<a href="cachecheck/#order">Inspect both questions <span aria-hidden="true">→</span></a>
+<h2 id="order-title">Same winner. Same shortlist?</h2>
+<p>Three offers cost $18 (A), $6 (B) and $10 (C). Which two should a shopper see? The model always picked A first, even though B was cheapest.</p>
+<p>Choose what your app displays. Then move this question after a similar one and see how many prompt tokens it reused.</p>
+<a href="cachecheck/#study">Try search and support routing <span aria-hidden="true">→</span></a>
 </div>
 <fieldset class="toggle-order">
-<legend>Position of the same question</legend>
+<legend>Position of the price question</legend>
 <input type="radio" name="order" id="first" checked><label for="first">First</label>
 <input type="radio" name="order" id="second"><label for="second">Second</label>
+<fieldset class="toggle-view">
+<legend>What does the app display?</legend>
+<input type="radio" name="view" id="winner"><label for="winner">Winner</label>
+<input type="radio" name="view" id="shortlist" checked><label for="shortlist">Top two</label>
+<input type="radio" name="view" id="ranking"><label for="ranking">Full order</label>
 {% for order in orders %}
 <div class="order-{{loop.index}}">
+{% for view in order.views %}
+<div class="view-{{view.name}}">
 <table>
-<caption>{{order.changes}} of 4 rankings differ with caching on vs. off</caption>
+<caption>{{view.changes}} of 4 {{view.label}} differ with caching on vs. off</caption>
 <thead><tr><th scope="col">Pass</th>{% for i in range(1,5) %}<th scope="col">{{i}}</th>{% endfor %}</tr></thead>
 <tbody>
-<tr><th scope="row">Cache on</th>{% for rank in order.on %}<td{% if rank != order.off[loop.index0] %} class="changed"{% endif %}>{{rank}}</td>{% endfor %}</tr>
-<tr><th scope="row">Reused</th>{% for count in order.hits %}<td>{{count}}</td>{% endfor %}</tr>
-<tr><th scope="row">Cache off</th>{% for rank in order.off %}<td>{{rank}}</td>{% endfor %}</tr>
+<tr><th scope="row">Cache on</th>{% for rank in view.on %}<td{% if rank != view.off[loop.index0] %} class="changed"{% endif %}>{{rank}}</td>{% endfor %}</tr>
+<tr><th scope="row">Cache off</th>{% for rank in view.off %}<td>{{rank}}</td>{% endfor %}</tr>
+<tr><th scope="row">Reused (on)</th>{% for count in order.hits %}<td>{{count}}</td>{% endfor %}</tr>
 </tbody></table>
-<small>First pass with caching on · {{order.hits[0]}} of {{order.total}} tokens reused. All rankings were incorrect.</small>
+<p>Correct choice <strong>{{view.expected}}</strong> · {{view.correct}} of 8 correct{% if view.name == 'shortlist' %} · Ignore order{% endif %}</p>
 </div>
 {% endfor %}
+<small>First pass with caching on · {{order.hits[0]}} of {{order.total}} tokens reused. One question, four passes per condition. <a href="cachecheck/#order">Inspect both questions</a>.</small>
+</div>
+{% endfor %}
+</fieldset>
 </fieldset>
 </section>
 <section class="offline" id="offline">

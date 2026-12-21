@@ -2,7 +2,7 @@
 
 ## Which check fits your decision?
 
-Open the [recorded order comparison](browser/index.html#order), the [synthetic restart](browser/index.html#replay) or the [release review](browser/index.html#scores). All three run offline. To check the underlying numbers, run the commands below from this CacheCheck folder with Python 3.8 or newer on macOS or Linux. No installation, credentials or model required.
+Open the [decision comparison](browser/index.html#study), [recorded order comparison](browser/index.html#order), [synthetic restart](browser/index.html#replay) or [release review](browser/index.html#scores). All four run offline. To check the underlying numbers, run the commands below from this CacheCheck folder with Python 3.8 or newer on macOS or Linux. No installation, credentials or model required.
 
 ## Did request order hide a disagreement?
 
@@ -38,7 +38,23 @@ python3 -EBS cachecheck/replay.py demo
 
 The first difference in this synthetic chat occurs at request 2. Follow the [replay guide](cachecheck/REPLAY.md) to compare repeated warm and cold runs using fixed requests on fresh local servers. Saved tool results stay fixed. CacheCheck executes no tool calls. A different response does not predict the final task outcome.
 
-The four demos exit 0 when they reproduce their examples. For comparison commands, read the actual exit code. A 0 means agreement, 1 flags a difference and 2 withholds a result.
+## Did the application decision change?
+
+~~~sh
+python3 -EBS cachecheck/study.py demo
+~~~
+
+In each of two recorded price trials, three of eight full rankings changed. The winner stayed the same. The two-item shortlist changed three times. None of the eight pairs contained a correct full order. The demo uses independent server launches on the same machine. [Compare the same probes across runs](cachecheck/STUDY.md) and keep the reference key fixed.
+
+## Can you trust a missing cache reading?
+
+~~~sh
+python3 -EBS cachecheck/doctor.py demo
+~~~
+
+This synthetic example matches three per-request engine records to a cold request, a repeat and a disabled control. Two readings come only from the engine and one agrees with the API. Expect 0, 16 and 0 reused tokens. [Check the actual readings](cachecheck/DOCTOR.md) before a trial. An absent value stays unknown without an independent measurement.
+
+The six demos exit 0 when they reproduce their examples. For comparison commands, read the actual exit code. A 0 means agreement, 1 flags a difference or an incorrect answer in a scored study and 2 withholds a result.
 
 ## Would a release lose a correct answer?
 
@@ -62,5 +78,5 @@ The third job, `conflict`, uses the fixed replies. A cold attempt reports a cach
 
 1. Make a private copy of [Decision-note.md](cachecheck/examples/answer_key/Decision-note.md) and record your usual decision. Freeze the builds, template, questions, answer key and score minimum.
 2. Use approved exports and independent serving logs. For each question on each build preserve warm, cold, cold, warm order. Protect the plan and export digests. Keep credentials out of exports.
-3. In a trusted environment with `llm-cachecheck==0.6.0`, follow [COLLECT.md](cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job) or the [collector guide](https://github.com/aditi-p31/cache-divergence-study/blob/4ff919cdaed01d4d233f1d162fd9f8fdb0238b13/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job). Map your records and call `compare_traced` once with both streams and a fresh private report path.
+3. In a trusted environment with `llm-cachecheck==0.7.0`, follow [COLLECT.md](cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job) or the [collector guide](https://github.com/aditi-p31/cache-divergence-study/blob/3a7a70aa86cfe741ba21748b45aaadf0b5dd99d7/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job). Map your records and call `compare_traced` once with both streams and a fresh private report path.
 4. Hold unless the process exits 0 and one fresh JSON result has `exit_code` 0 and boolean `both_traces_checked` true. Review warnings and record whether the comparison changed your decision. Keep all records local.

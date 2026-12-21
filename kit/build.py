@@ -129,8 +129,8 @@ def main():
     })
     (args.output / "SHA256SUMS").write_bytes(sums)
     if sums != (ROOT / "SHA256SUMS").read_bytes():
-        raise SystemExit("Build differs from v1.1.0. Check source, dependencies and zlib version.")
-    print("All five ZIP files match the published v1.1.0 hashes.")
+        raise SystemExit("Build differs from v1.2.0. Check source, dependencies and zlib version.")
+    print("All five ZIP files match the published v1.2.0 hashes.")
 
 
 if __name__ == "__main__":

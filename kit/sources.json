@@ -2,20 +2,23 @@
   "cachecheck": {
     "source": {
       "url": "https://github.com/aditi-p31/cache-divergence-study",
-      "commit": "4ff919cdaed01d4d233f1d162fd9f8fdb0238b13",
+      "commit": "3a7a70aa86cfe741ba21748b45aaadf0b5dd99d7",
       "files": [
         "CITATION.cff",
         "LICENSE",
         "cachecheck/CHANGELOG.md",
         "cachecheck/CONTROLS.md",
+        "cachecheck/DOCTOR.md",
         "cachecheck/EVALUATION.md",
         "cachecheck/LICENSE",
         "cachecheck/README.md",
         "cachecheck/REPLAY.md",
         "cachecheck/STABILITY.md",
+        "cachecheck/STUDY.md",
         "cachecheck/cachecheck.py",
         "cachecheck/compare.py",
         "cachecheck/controls.py",
+        "cachecheck/doctor.py",
         "cachecheck/evaluation.py",
         "cachecheck/examples/answer_key/COLLECT.md",
         "cachecheck/examples/answer_key/Decision-note.md",
@@ -64,26 +67,32 @@
         "cachecheck/pyproject.toml",
         "cachecheck/replay.py",
         "cachecheck/scripts/check_install.py",
+        "cachecheck/serial_collect.py",
         "cachecheck/serial_trial.py",
         "cachecheck/stability.py",
+        "cachecheck/study.py",
         "cachecheck/test_cachecheck.py",
         "cachecheck/test_ci_gate.py",
         "cachecheck/test_compare.py",
         "cachecheck/test_controls.py",
+        "cachecheck/test_doctor.py",
         "cachecheck/test_evaluation.py",
         "cachecheck/test_llamacpp_eval.py",
         "cachecheck/test_rehearse.py",
         "cachecheck/test_replay.py",
         "cachecheck/test_replay_http.py",
         "cachecheck/test_score_gate.py",
+        "cachecheck/test_serial_collect.py",
         "cachecheck/test_serial_trial.py",
         "cachecheck/test_session_replay.py",
-        "cachecheck/test_stability.py"
+        "cachecheck/test_stability.py",
+        "cachecheck/test_study.py",
+        "cachecheck/test_trace_import.py"
       ]
     },
     "space": {
       "url": "https://huggingface.co/spaces/aditiPatodiya/cachecheck",
-      "commit": "e4ac257f3cece941cf567a7c088ab815c1d1822a",
+      "commit": "054a57227dd19f377be41917483103fe486a8d27",
       "files": [
         "GUIDE.md",
         "LICENSE",
@@ -104,8 +113,8 @@
       "title": "CacheCheck",
       "color": "#006355",
       "kind": "Serving",
-      "heading": "Did order, a restart or a release change the answer?",
-      "prompt": "Record the request order, measured cache use and any changes in ranking, answer or score. Which comparison affected your decision?"
+      "heading": "Did the winner, shortlist or answer change?",
+      "prompt": "Record which decision matters, how much was reused and what changed. Did any wrong answer stay the same?"
     }
   },
   "quantcheck": {

@@ -1,12 +1,12 @@
-# LLM Reliability & Efficiency Toolkit · Offline trials v1.1.0
+# LLM Reliability & Efficiency Toolkit · Offline trials v1.2.0
 
-[Download the four-tool ZIP](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.1.0/Four-tool-trial.zip) · [Release files](https://aditi-p31.github.io/llm-evaluation-toolkit/#offline) · [Expected SHA-256 values](SHA256SUMS)
+[Download the four-tool ZIP](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.2.0/Four-tool-trial.zip) · [Release files](https://aditi-p31.github.io/llm-evaluation-toolkit/#offline) · [Expected SHA-256 values](SHA256SUMS)
 
 Extract the entire ZIP and open `START.html` in a browser. No installation, GPU or network connection is required for the bundled browser examples. The command-line exercises use Python 3.9+ on macOS or Linux. Keep your records private. The optional notes form downloads a text file locally.
 
 ## Check a release
 
-All five archives and [the versioned checksum list](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.1.0/SHA256SUMS.txt) are served directly from this project's Pages site. The [earlier v1.0.0 release](https://github.com/aditi-p31/llm-evaluation-toolkit/releases/tag/v1.0.0) remains available.
+All five archives and [the versioned checksum list](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.2.0/SHA256SUMS.txt) are served directly from this project's Pages site. The [v1.1.0 download](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.1.0/Four-tool-trial.zip) and [v1.0.0 release](https://github.com/aditi-p31/llm-evaluation-toolkit/releases/tag/v1.0.0) remain available.
 
 Compare the ZIP's digest to [SHA256SUMS](SHA256SUMS) from a trusted checkout before opening it. On macOS, use `shasum -a 256 Four-tool-trial.zip`. On Linux, use `sha256sum Four-tool-trial.zip`.
 
@@ -47,7 +47,7 @@ The builder reads pinned Git objects, uses an explicit file list, and fixes ZIP 
 
 ## What is included
 
-CacheCheck 0.6.0 adds recorded ranking observations, a cold restart simulation, repeated-pass analysis and a matched controls schedule. Start with [the CacheCheck ZIP](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.1.0/cachecheck.zip) or [run the examples online](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#order). With the repository and its downloads already on disk, use `python3 -IB kit/verify.py docs/downloads/v1.1.0 --exercise` to check all four kits.
+CacheCheck 0.7.0 adds scored comparisons, per-request cache checks, trial starters and recorded session import. Start with [the CacheCheck ZIP](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.2.0/cachecheck.zip) or [compare shortlists online](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#study). With the repository and its downloads already on disk, use `python3 -IB kit/verify.py docs/downloads/v1.2.0 --exercise` to check all four kits.
 
 - [Trial inputs](trials) supply the exercise text, example chat captures and the JoulePick viewer. Relative links in these Markdown inputs resolve in the assembled archives.
 - [Templates](templates) supply the trial selector, instructions, private notes form and reference pages. Source documents remain available alongside offline HTML copies.

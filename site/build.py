@@ -13,12 +13,12 @@ ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / "docs"
 BASE = "https://aditi-p31.github.io/llm-evaluation-toolkit/"
 REPO = "https://github.com/aditi-p31/llm-evaluation-toolkit"
-VERSION = "v1.1.0"
+VERSION = "v1.2.0"
 DOWNLOADS = "downloads/" + VERSION + "/"
 COLLECTION = "https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3"
 APPLICATIONS = {
-    "cachecheck": ("CacheCheck", "Serving · 0.6.0", "Did caching change an answer?",
-                   "Find an error hidden by a flat score."),
+    "cachecheck": ("CacheCheck", "Serving · 0.7.0", "Did caching change a decision?",
+                   "Compare a winner with a shortlist."),
     "quantcheck": ("QuantCheck", "Model evaluation", "Did a smaller model lose a skill?",
                    "Compare 327 GGUF files on coding tasks or find an exact text mismatch in a support router."),
     "context-clash": ("Context Clash", "Coding agents", "Will both agents run the same tests?",
@@ -117,6 +117,23 @@ def measured_orders(archive):
                 elif any(r["cached_tokens"] != 0 for r in rows):
                     raise ValueError("Expected measured zeroes for every disabled row")
             readings["changes"] = sum(a != b for a, b in zip(readings["on"], readings["off"]))
+            if any(sorted(r) != list("ABC") for arm in ("on", "off") for r in readings[arm]):
+                raise ValueError("Each price ranking must contain A, B and C once")
+            views = []
+            for name, label, project in (
+                ("winner", "winners", lambda r: r[0]),
+                ("shortlist", "shortlists", lambda r: "+".join(sorted(r[:2]))),
+                ("ranking", "rankings", lambda r: r)
+            ):
+                expected = project("BCA")
+                on, off = ([project(r) for r in readings[arm]] for arm in ("on", "off"))
+                views.append(dict(name=name, label=label, on=on, off=off, expected=expected,
+                                  changes=sum(a != b for a, b in zip(on, off)),
+                                  correct=sum(answer == expected for answer in on + off)))
+            readings["views"] = views
+            if (views[0]["changes"] or views[1]["changes"] != readings["changes"]
+                    or any(v["correct"] for v in views)):
+                raise ValueError("Unexpected decision outcomes in recorded price example")
             runs.append(readings)
         if runs[0] != runs[1] or runs[0]["changes"] != 3 + len(orders):
             raise ValueError("The worked example requires two matching session pairs per order")

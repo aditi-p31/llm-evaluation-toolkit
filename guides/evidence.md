@@ -27,6 +27,12 @@ Both server launch orders reproduced the table. The second position looked stabl
 
 The [cold restart example](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#replay) uses synthetic responses. Replaying fixed requests can locate a change. It cannot tell us whether a live agent would still complete the task.
 
+### Which differences matter to an application?
+
+CacheCheck 0.7.0 can score the [recorded price trials](https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.7.0/cachecheck/STUDY.md) at three levels. Across all four pairs of sessions, the 64 replies give 32 comparisons between enabled and disabled answers. Full order changed 14 times, the first item changed zero times and the set of two leading items changed 14 times. These comparisons share two prompts and cannot be treated as independent tasks.
+
+The [decision demo](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#study) shows one session pair per task. Each uses two invented questions and four passes per condition. In the price task, three of eight shortlists change. In the support task, one ticket consistently goes to the wrong queue. The search task uses an illustrative ordering. A real retrieval study needs an independently chosen relevance criterion. These small CPU demonstrations are separate from the published benchmark.
+
 ## QuantCheck
 
 **Can a short coding screen flag builds worth investigating?** The audit screened 305 official Ollama tags and 22 community GGUF files on 15 HumanEval+ tasks. **Seven of the 305 official tags** met the study’s criteria for non-functional behavior after testing on all 164 tasks. Six solved zero tasks and one solved six. Those seven tags came from three model variants.

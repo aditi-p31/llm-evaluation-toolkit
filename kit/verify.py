@@ -73,7 +73,7 @@ def exercise(slug, directory, scratch):
                HF_HUB_OFFLINE="1", PYTHONDONTWRITEBYTECODE="1", PIP_NO_INDEX="1")
     text = (directory / "START.md").read_text(encoding="utf-8")
     blocks = re.findall(r"^(?:~~~|`{3})sh\n(.*?)\n(?:~~~|`{3})", text, re.M | re.S)
-    require(len(blocks) == {"cachecheck": 5, "context-clash": 2, "joulepick": 2, "quantcheck": 1}[slug],
+    require(len(blocks) == {"cachecheck": 7, "context-clash": 2, "joulepick": 2, "quantcheck": 1}[slug],
             f"Unexpected command count for {slug}")
     for i, command in enumerate(blocks):
         result = subprocess.run(["/bin/sh", "-c", "set -e\n" + command], cwd=directory,
@@ -81,16 +81,30 @@ def exercise(slug, directory, scratch):
         status = 1 if slug == "context-clash" and i else 0
         require(result.returncode == status,
                 f"{slug} command {i + 1} exited {result.returncode}\n{result.stderr}")
-        if slug == "cachecheck" and i < 4:
+        if slug == "cachecheck" and i < 6:
             demo = json.loads(result.stdout)
             version = demo.get("tool_version") or demo["report"]["tool_version"]
-            require(version == "0.6.0" and demo["exit_code"] == 0,
+            require(version == "0.7.0" and demo["exit_code"] == 0,
                     "Unexpected CacheCheck version or result")
             if i == 0:
                 orders = demo["per_session_pair"]
                 passed = (demo["requests"] == 64 and demo["session_pairs_per_order"] == 2
                           and orders["affected_first"]["affected_on_off"]["disagreements"] == 3
                           and orders["control_first"]["affected_on_off"]["disagreements"] == 4)
+            elif i == 4:
+                report = demo["report"]
+                require(report["exit_code"] == 1 and report["quality"] == "errors",
+                        "Expected a review of incorrect prices")
+                passed = True
+                for side in ("left", "right"):
+                    m = report["sites"][side]["metrics"]
+                    passed &= ([m[key]["disagreements"] for key in ("ranking", "winner", "top_k")]
+                               == [3, 0, 3] and m["ranking"]["quality"]["neither_correct"] == 8)
+            elif i == 5:
+                report = demo["report"]
+                passed = (report["status"] == "preflight_passed" and report["exit_code"] == 0
+                          and report["cached_tokens"] == [0, 16, 0]
+                          and report["engine_only"] == 2 and report["corroborated"] == 1)
             else:
                 report = demo["report"]
                 require(demo["source"] == "synthetic" and report["exit_code"] == 1,
