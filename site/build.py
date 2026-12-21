@@ -13,10 +13,12 @@ ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / "docs"
 BASE = "https://aditi-p31.github.io/llm-evaluation-toolkit/"
 REPO = "https://github.com/aditi-p31/llm-evaluation-toolkit"
+VERSION = "v1.1.0"
+DOWNLOADS = "downloads/" + VERSION + "/"
 COLLECTION = "https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3"
 APPLICATIONS = {
-    "cachecheck": ("CacheCheck", "Serving", "Did caching change an answer?",
-                   "Two builds both score 9/10. Find the newly wrong answer and check the cold control."),
+    "cachecheck": ("CacheCheck", "Serving · 0.6.0", "Did caching change an answer?",
+                   "Find an error hidden by a flat score."),
     "quantcheck": ("QuantCheck", "Model evaluation", "Did a smaller model lose a skill?",
                    "Compare 327 GGUF files on coding tasks or find an exact text mismatch in a support router."),
     "context-clash": ("Context Clash", "Coding agents", "Will both agents run the same tests?",
@@ -34,6 +36,7 @@ def render_guide(name):
     raw = (ROOT / "guides" / (name + ".md")).read_text(encoding="utf-8")
     title, _, body = raw.strip().split("\n\n", 2)
     body = body.replace("evidence.md", "evidence.html").replace("integration.md", "integration.html")
+    body = body.replace(BASE + DOWNLOADS, DOWNLOADS).replace(BASE + "cachecheck/", "cachecheck/")
     tokens = MD.parse(body)
     for i, token in enumerate(tokens):
         if token.type == "heading_open":
@@ -87,15 +90,64 @@ def demo(z, slug):
     return icon
 
 
+def measured_orders(archive):
+    """Draw the landing page from the same observations checked by the serial demo."""
+    path = "Four-tool-trial/cachecheck/cachecheck/examples/serial_trial/observed.jsonl"
+    lines = [json.loads(row) for row in archive.read(path).splitlines()]
+    orders = []
+    if len(lines) != 68:
+        raise ValueError("Expected four plans and 64 recorded observations")
+    for offset in (0, 34):
+        runs = []
+        for start in (offset, offset + 17):
+            plan = lines[start]
+            probe = plan["pairs"][0]["affected"]["id"]
+            if plan["order"].index(probe) != len(orders):
+                raise ValueError("Expected the affected probe first, then second")
+            session = lines[start + 1:start + 17]
+            readings = {}
+            for arm in ("on", "off"):
+                rows = [r for r in session if r["id"] == probe and r["condition"] == arm]
+                if [r["pass"] for r in rows] != [1, 2, 3, 4]:
+                    raise ValueError("Unexpected order in serial demo")
+                readings[arm] = ["".join(r["ranking"]) for r in rows]
+                if arm == "on":
+                    readings["hits"] = [r["cached_tokens"] for r in rows]
+                    readings["total"] = rows[0]["prompt_tokens"]
+                elif any(r["cached_tokens"] != 0 for r in rows):
+                    raise ValueError("Expected measured zeroes for every disabled row")
+            readings["changes"] = sum(a != b for a, b in zip(readings["on"], readings["off"]))
+            runs.append(readings)
+        if runs[0] != runs[1] or runs[0]["changes"] != 3 + len(orders):
+            raise ValueError("The worked example requires two matching session pairs per order")
+        orders.append(runs[0])
+    return orders
+
+
 def build(path):
     sums = (ROOT / "kit/SHA256SUMS").read_bytes()
     expected = {row.split()[1]: row.split()[0] for row in sums.decode().splitlines()}
-    if hashlib.sha256(path.read_bytes()).hexdigest() != expected["Four-tool-trial.zip"]:
-        raise ValueError("This site requires the verified combined kit from v1.0.0")
+    directory = path if path.is_dir() else path.parent
+    if not path.is_dir() and path.name != "Four-tool-trial.zip":
+        raise ValueError("Provide the release directory or Four-tool-trial.zip")
+    downloads = {}
+    for name, digest in expected.items():
+        source = directory / name
+        if not source.is_file() and name != "Four-tool-trial.zip":
+            source = TARGET / DOWNLOADS / name
+        data = source.read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f"Wrong {VERSION} archive hash for {name}")
+        downloads[name] = data
+    path = directory / "Four-tool-trial.zip"
+    for name, data in downloads.items():
+        save(TARGET / DOWNLOADS / name, data)
+    save(TARGET / DOWNLOADS / "SHA256SUMS.txt", sums)
     specs = json.loads((ROOT / "kit/sources.json").read_text(encoding="utf-8"))
     env = Environment(loader=FileSystemLoader(ROOT / "site"), autoescape=True, undefined=StrictUndefined)
     template = env.get_template("page.html")
     with zipfile.ZipFile(path) as z:
+        orders = measured_orders(z)
         apps = [dict(slug=k, title=v[0], area=v[1], question=v[2], description=v[3],
                      icon=demo(z, k), code=specs[k]["source"]["url"]) for k,v in APPLICATIONS.items()]
     for section in ("index", "integration", "evidence"):
@@ -103,7 +155,8 @@ def build(path):
         filename = section + ".html"
         html = template.render(section=section, title=title, site_title=TITLE, article=article,
             apps=apps, description=SUMMARY, csp=CSP, base=BASE, repo=REPO, collection=COLLECTION,
-            path="" if section == "index" else filename, downloads=REPO + "/releases/download/v1.0.0/")
+            path="" if section == "index" else filename, downloads=DOWNLOADS, version=VERSION,
+            orders=orders, size=f'{len(downloads["Four-tool-trial.zip"]) / 1_000_000:.2f}')
         save(TARGET / filename, html)
     save(TARGET / "SHA256SUMS.txt", sums)
     save(TARGET / ".nojekyll", "")
@@ -116,5 +169,5 @@ def build(path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("combined", type=Path, help="Path to Four-tool-trial.zip")
+    parser.add_argument("combined", type=Path, help="Verified offline kit directory or Four-tool-trial.zip")
     build(parser.parse_args().combined)

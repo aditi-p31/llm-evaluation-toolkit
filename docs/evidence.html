@@ -38,6 +38,31 @@
 <p>A changed trajectory can still solve the task. The <a href="integration.html#cachecheck">release exercise</a> uses a synthetic answer key to show how to test correctness separately.</p>
 <p>Aditi Patodiya, “Same Request, Different Answer: Quantization Amplifies Cache-Induced Divergence in LLM Serving”, <em>IEEE Access</em>, vol. 14, pp. 171967–171984, 2026.</p>
 <p><a href="https://doi.org/10.1109/ACCESS.2026.3749922">IEEE Access article</a> · <a href="https://arxiv.org/abs/2609.04748v3">Accepted manuscript on arXiv</a> · <a href="https://huggingface.co/datasets/aditiPatodiya/cache-divergence-llm-serving/blob/be21f7bd24be2f63848c1bdac5d835d173cdde45/README.md">Sweep data and methods</a> · <a href="https://huggingface.co/spaces/aditiPatodiya/cachecheck">Demo</a></p>
+<h3 id="a-separate-order-experiment-in-cachecheck-0.6.0">A separate order experiment in CacheCheck 0.6.0</h3>
+<p><a href="cachecheck/#order">Move a question earlier or later</a> in a recorded trial. Two invented prompts asked Qwen2.5-Coder 0.5B Instruct Q4_K_M to rank prices. There were 64 responses across eight fresh llama.cpp b12138 launches on an Apple M2 CPU.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Position of the same question</th>
+<th>First pass with caching enabled</th>
+<th>Enabled vs. disabled disagreements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First</td>
+<td>0 of 73 prompt tokens reused</td>
+<td>3 of 4 passes</td>
+</tr>
+<tr>
+<td>Second</td>
+<td>55 of 73 prompt tokens reused</td>
+<td>4 of 4 passes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both server launch orders reproduced the table. The second position looked stable within each condition, yet every enabled ranking differed from its disabled counterpart. All rankings were wrong by price. The <a href="https://github.com/aditi-p31/cache-divergence-study/tree/cachecheck-v0.6.0/cachecheck/examples/serial_trial#recorded-example">recorded example and method</a> illustrate why order, exposure and correctness need separate checks. Two exploratory prompts cannot estimate a general rate.</p>
+<p>The <a href="cachecheck/#replay">cold restart example</a> uses synthetic responses. Replaying fixed requests can locate a change. It cannot tell us whether a live agent would still complete the task.</p>
 <div class="section-title"><h2 id="quantcheck">QuantCheck</h2><a href="quantcheck/">Try QuantCheck <span aria-hidden="true">→</span></a></div>
 <p><strong>Can a short coding screen flag builds worth investigating?</strong> The audit screened 305 official Ollama tags and 22 community GGUF files on 15 HumanEval+ tasks. <strong>Seven of the 305 official tags</strong> met the study’s criteria for non-functional behavior after testing on all 164 tasks. Six solved zero tasks and one solved six. Those seven tags came from three model variants.</p>
 <p>The short screen alone can flag healthy builds. Results depend on the artifact, runtime and prompt template. The <a href="integration.html#quantcheck">text routing exercise</a> uses synthetic replies and has no calibrated failure rate.</p>
@@ -79,6 +104,6 @@
 
 </main>
 <footer><div class="wrap spread"><span>© 2026 <a href="https://github.com/aditi-p31">Aditi Patodiya</a></span>
-<nav aria-label="Resources"><a href="https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3">Hugging Face ↗</a><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/releases/tag/v1.0.0">Release files</a><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/blob/main/NOTICE.md">Attribution</a></nav></div></footer>
+<nav aria-label="Resources"><a href="https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3">Hugging Face ↗</a><a href="index.html#offline">Release files</a><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/blob/main/NOTICE.md">Attribution</a></nav></div></footer>
 </body>
 </html>

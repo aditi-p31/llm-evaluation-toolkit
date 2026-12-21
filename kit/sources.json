@@ -2,16 +2,20 @@
   "cachecheck": {
     "source": {
       "url": "https://github.com/aditi-p31/cache-divergence-study",
-      "commit": "7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e",
+      "commit": "4ff919cdaed01d4d233f1d162fd9f8fdb0238b13",
       "files": [
         "CITATION.cff",
         "LICENSE",
         "cachecheck/CHANGELOG.md",
+        "cachecheck/CONTROLS.md",
         "cachecheck/EVALUATION.md",
         "cachecheck/LICENSE",
         "cachecheck/README.md",
+        "cachecheck/REPLAY.md",
+        "cachecheck/STABILITY.md",
         "cachecheck/cachecheck.py",
         "cachecheck/compare.py",
+        "cachecheck/controls.py",
         "cachecheck/evaluation.py",
         "cachecheck/examples/answer_key/COLLECT.md",
         "cachecheck/examples/answer_key/Decision-note.md",
@@ -31,6 +35,8 @@
         "cachecheck/examples/answer_key/test_traces.py",
         "cachecheck/examples/answer_key/verify_traces.py",
         "cachecheck/examples/ci_gate.py",
+        "cachecheck/examples/controls/observations.jsonl",
+        "cachecheck/examples/controls/plan.json",
         "cachecheck/examples/conversations_example.jsonl",
         "cachecheck/examples/gsm8k-500.csv",
         "cachecheck/examples/llamacpp_eval.py",
@@ -45,27 +51,47 @@
         "cachecheck/examples/score_gate.py",
         "cachecheck/examples/scored-pairs.md",
         "cachecheck/examples/scored_pairs.py",
+        "cachecheck/examples/serial_trial/README.md",
+        "cachecheck/examples/serial_trial/VLLM_011.md",
+        "cachecheck/examples/serial_trial/collect.py",
+        "cachecheck/examples/serial_trial/job.json",
+        "cachecheck/examples/serial_trial/observed.jsonl",
+        "cachecheck/examples/serial_trial/test_collect.py",
+        "cachecheck/examples/session_replay/plan.json",
+        "cachecheck/examples/session_replay/tool-plan.json",
+        "cachecheck/examples/stability/observations.jsonl",
+        "cachecheck/examples/stability/plan.json",
         "cachecheck/pyproject.toml",
+        "cachecheck/replay.py",
         "cachecheck/scripts/check_install.py",
+        "cachecheck/serial_trial.py",
+        "cachecheck/stability.py",
         "cachecheck/test_cachecheck.py",
         "cachecheck/test_ci_gate.py",
         "cachecheck/test_compare.py",
+        "cachecheck/test_controls.py",
         "cachecheck/test_evaluation.py",
         "cachecheck/test_llamacpp_eval.py",
         "cachecheck/test_rehearse.py",
         "cachecheck/test_replay.py",
-        "cachecheck/test_score_gate.py"
+        "cachecheck/test_replay_http.py",
+        "cachecheck/test_score_gate.py",
+        "cachecheck/test_serial_trial.py",
+        "cachecheck/test_session_replay.py",
+        "cachecheck/test_stability.py"
       ]
     },
     "space": {
       "url": "https://huggingface.co/spaces/aditiPatodiya/cachecheck",
-      "commit": "c768096824e798a15a8e75b6d340f77afc700bbe",
+      "commit": "e4ac257f3cece941cf567a7c088ab815c1d1822a",
       "files": [
         "GUIDE.md",
         "LICENSE",
         "README.md",
         "app.js",
+        "experiments.js",
         "index.html",
+        "observations.js",
         "style.css",
         "trials.js"
       ]
@@ -78,8 +104,8 @@
       "title": "CacheCheck",
       "color": "#006355",
       "kind": "Serving",
-      "heading": "Will a cache change break a correct answer?",
-      "prompt": "Record warm and cold losses, the status of both traces and what prompted the final decision."
+      "heading": "Did order, a restart or a release change the answer?",
+      "prompt": "Record the request order, measured cache use and any changes in ranking, answer or score. Which comparison affected your decision?"
     }
   },
   "quantcheck": {

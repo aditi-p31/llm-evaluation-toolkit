@@ -14,6 +14,19 @@ Aditi Patodiya, “Same Request, Different Answer: Quantization Amplifies Cache-
 
 [IEEE Access article](https://doi.org/10.1109/ACCESS.2026.3749922) · [Accepted manuscript on arXiv](https://arxiv.org/abs/2609.04748v3) · [Sweep data and methods](https://huggingface.co/datasets/aditiPatodiya/cache-divergence-llm-serving/blob/be21f7bd24be2f63848c1bdac5d835d173cdde45/README.md) · [Demo](https://huggingface.co/spaces/aditiPatodiya/cachecheck)
 
+### A separate order experiment in CacheCheck 0.6.0
+
+[Move a question earlier or later](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#order) in a recorded trial. Two invented prompts asked Qwen2.5-Coder 0.5B Instruct Q4_K_M to rank prices. There were 64 responses across eight fresh llama.cpp b12138 launches on an Apple M2 CPU.
+
+| Position of the same question | First pass with caching enabled | Enabled vs. disabled disagreements |
+|---|---|---|
+| First | 0 of 73 prompt tokens reused | 3 of 4 passes |
+| Second | 55 of 73 prompt tokens reused | 4 of 4 passes |
+
+Both server launch orders reproduced the table. The second position looked stable within each condition, yet every enabled ranking differed from its disabled counterpart. All rankings were wrong by price. The [recorded example and method](https://github.com/aditi-p31/cache-divergence-study/tree/cachecheck-v0.6.0/cachecheck/examples/serial_trial#recorded-example) illustrate why order, exposure and correctness need separate checks. Two exploratory prompts cannot estimate a general rate.
+
+The [cold restart example](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#replay) uses synthetic responses. Replaying fixed requests can locate a change. It cannot tell us whether a live agent would still complete the task.
+
 ## QuantCheck
 
 **Can a short coding screen flag builds worth investigating?** The audit screened 305 official Ollama tags and 22 community GGUF files on 15 HumanEval+ tasks. **Seven of the 305 official tags** met the study’s criteria for non-functional behavior after testing on all 164 tasks. Six solved zero tasks and one solved six. Those seven tags came from three model variants.

@@ -1,6 +1,6 @@
 # Try one change with your team
 
-[Toolkit](https://aditi-p31.github.io/llm-evaluation-toolkit/) · [Benchmark evidence](evidence.md) · [Offline release](https://github.com/aditi-p31/llm-evaluation-toolkit/releases/tag/v1.0.0)
+[Toolkit](https://aditi-p31.github.io/llm-evaluation-toolkit/) · [Benchmark evidence](evidence.md) · [Offline release](https://aditi-p31.github.io/llm-evaluation-toolkit/#offline)
 
 Pick a pending decision. Write down what your usual review would recommend, what must keep working and what would change your mind. Run the matching exercise first, then try the check privately with your own inputs.
 
@@ -13,11 +13,35 @@ Pick a pending decision. Write down what your usual review would recommend, what
 
 ## Set up the examples
 
-Download [Four-tool-trial.zip](https://github.com/aditi-p31/llm-evaluation-toolkit/releases/download/v1.0.0/Four-tool-trial.zip) and compare its SHA-256 with the trusted [release checksums](https://github.com/aditi-p31/llm-evaluation-toolkit/releases/download/v1.0.0/SHA256SUMS). Extract the full folder and open `START.html` for the offline demos.
+Download [Four-tool-trial.zip](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.1.0/Four-tool-trial.zip) and compare its SHA-256 with the trusted [release checksums](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.1.0/SHA256SUMS.txt). Extract the full folder and open `START.html` for the offline demos.
 
 For the commands below, start in the extracted `Four-tool-trial` folder with a POSIX shell and Python 3.9 or newer. The examples use bundled data and need no network, GPU or additional packages. If you downloaded a single kit, follow the commands in its own `START.html`. Use the linked project instructions for live checks.
 
 ## CacheCheck
+
+### Compare repeated requests and restarts
+
+Run these **CacheCheck 0.6.0** examples offline from the extracted combined folder.
+
+```sh
+python3 -EBS cachecheck/cachecheck/serial_trial.py demo
+python3 -EBS cachecheck/cachecheck/stability.py demo
+python3 -EBS cachecheck/cachecheck/controls.py demo
+python3 -EBS cachecheck/cachecheck/replay.py demo
+```
+
+| Check | What to look for | Apply it privately |
+|---|---|---|
+| [Serial order](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#order) | In 64 recorded observations the same question disagrees on 3 of 4 passes when first, 4 of 4 when second. | [Verify the counters](https://github.com/aditi-p31/cache-divergence-study/tree/cachecheck-v0.6.0/cachecheck/examples/serial_trial#verify-the-counters-first) and use separate fresh processes in the same request order. |
+| Stability | Two synthetic probes change, yielding six disagreements in twelve comparisons. | [Declare all expected probes](https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/STABILITY.md) before exporting rankings or categories. |
+| Matched controls | Only one probe shows a repeatable split in the synthetic pair. | [Counterbalance condition order](https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/CONTROLS.md) when deliberately priming each probe. |
+| [Cold restart](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#replay) | The first synthetic difference appears at request 2. | [Replay a fixed transcript](https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/REPLAY.md) on a fresh local server per run, with at least two runs per arm. |
+
+The examples exit 0 after reproducing the expected results. For a real comparison with these commands, exit 0 means agreement, 1 flags a difference and 2 indicates invalid or inconclusive evidence. Keep private traces local. An absent cache counter cannot verify a cold request.
+
+To get the installed commands in a fresh environment, run `python3 -m pip install llm-cachecheck==0.6.0` from [PyPI](https://pypi.org/project/llm-cachecheck/0.6.0/). The package commands are `llm-cachecheck-serial`, `llm-cachecheck-stability`, `llm-cachecheck-controls` and `llm-cachecheck-replay`.
+
+### Review a release with an answer key
 
 ```sh
 (cd cachecheck && python3 -IB cachecheck/examples/answer_key/rehearse.py)
@@ -25,7 +49,7 @@ For the commands below, start in the extracted `Four-tool-trial` folder with a P
 
 **Expect** three synthetic jobs. The corrected responses pass. A new error blocks a release even though warm accuracy stays at 9/10. A cache hit on a cold control invalidates the comparison before it writes JUnit. The rehearsal succeeds when all three cases behave as expected.
 
-**For a release**, freeze the answer key and run each question in warm, cold, cold, warm order on both builds. Use [the trusted collector](https://github.com/aditi-p31/cache-divergence-study/blob/7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job) with independent serving records for both builds. Require process exit 0, a fresh JSON result with `exit_code` 0 and `both_traces_checked` set to boolean `true`. Hold on missing evidence. A repeated response alone cannot tell you whether a cache hit occurred.
+**For a release**, freeze the answer key and run each question in warm, cold, cold, warm order on both builds. Use [the trusted collector](https://github.com/aditi-p31/cache-divergence-study/blob/4ff919cdaed01d4d233f1d162fd9f8fdb0238b13/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job) with independent serving records for both builds. Require process exit 0, a fresh JSON result with `exit_code` 0 and `both_traces_checked` set to boolean `true`. Hold on missing evidence. A repeated response alone cannot tell you whether a cache hit occurred.
 
 ## QuantCheck
 

@@ -1,14 +1,52 @@
-# CacheCheck · Review one release
+# CacheCheck · Test stability, restarts and release decisions
 
-## Rehearse offline
+## Which check fits your decision?
 
-From the extracted folder, run with Python 3.8+ on a POSIX system. No installation, credentials or model needed.
+Open the [recorded order comparison](browser/index.html#order), the [synthetic restart](browser/index.html#replay) or the [release review](browser/index.html#scores). All three run offline. To check the underlying numbers, run the commands below from this CacheCheck folder with Python 3.8 or newer on macOS or Linux. No installation, credentials or model required.
+
+## Did request order hide a disagreement?
+
+~~~sh
+python3 -EBS cachecheck/serial_trial.py demo
+~~~
+
+This command rechecks **64 recorded observations** from Qwen2.5-Coder 0.5B Instruct on two invented price prompts. When the probe ran first, enabled and disabled rankings differed on three of four passes. Moving it to second position made all four differ. In that position it reused 55 of 73 prompt tokens immediately. Both launch orders produced the same pattern. None of the rankings was correct.
+
+To reproduce the [serial trial](cachecheck/examples/serial_trial/README.md#recorded-example), preserve full request order. Use the [counter preflight](cachecheck/examples/serial_trial/README.md#verify-the-counters-first) in disposable sessions before recording. A missing count is unknown.
+
+## Are repeated rankings or labels consistent?
+
+~~~sh
+python3 -EBS cachecheck/stability.py demo
+~~~
+
+Two synthetic probes change. Six of twelve pass pairs disagree. Inspect the [stability guide](cachecheck/STABILITY.md) to compare 2–128 passes or check missing observations. Pair counts alone cannot establish the cause.
+
+## Does deliberate priming change the result?
+
+~~~sh
+python3 -EBS cachecheck/controls.py demo
+~~~
+
+Only one member of the synthetic pair shows a repeatable split. The [matched protocol](cachecheck/CONTROLS.md) reverses condition order across blocks. It primes each probe deliberately, changing the original history.
+
+## Would a cold restart change a response?
+
+~~~sh
+python3 -EBS cachecheck/replay.py demo
+~~~
+
+The first difference in this synthetic chat occurs at request 2. Follow the [replay guide](cachecheck/REPLAY.md) to compare repeated warm and cold runs using fixed requests on fresh local servers. Saved tool results stay fixed. CacheCheck executes no tool calls. A different response does not predict the final task outcome.
+
+The four demos exit 0 when they reproduce their examples. For comparison commands, read the actual exit code. A 0 means agreement, 1 flags a difference and 2 withholds a result.
+
+## Would a release lose a correct answer?
 
 ~~~sh
 python3 -IB cachecheck/examples/answer_key/rehearse.py
 ~~~
 
-Open [index.html](browser/index.html) or the [public demo](https://huggingface.co/spaces/aditiPatodiya/cachecheck). The browser shows five saved synthetic score checks. The rehearsal runs three separate jobs with invented service traces.
+The [release review](browser/index.html#scores) shows five saved synthetic score checks. The rehearsal runs three separate jobs with invented service traces.
 
 | Browser trial | What to check | Collector rehearsal |
 |---|---|---|
@@ -24,5 +62,5 @@ The third job, `conflict`, uses the fixed replies. A cold attempt reports a cach
 
 1. Make a private copy of [Decision-note.md](cachecheck/examples/answer_key/Decision-note.md) and record your usual decision. Freeze the builds, template, questions, answer key and score minimum.
 2. Use approved exports and independent serving logs. For each question on each build preserve warm, cold, cold, warm order. Protect the plan and export digests. Keep credentials out of exports.
-3. In a trusted environment with `llm-cachecheck==0.5.1`, follow [COLLECT.md](cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job) or the [collector guide](https://github.com/aditi-p31/cache-divergence-study/blob/7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job). Map your records and call `compare_traced` once with both streams and a fresh private report path.
+3. In a trusted environment with `llm-cachecheck==0.6.0`, follow [COLLECT.md](cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job) or the [collector guide](https://github.com/aditi-p31/cache-divergence-study/blob/4ff919cdaed01d4d233f1d162fd9f8fdb0238b13/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job). Map your records and call `compare_traced` once with both streams and a fresh private report path.
 4. Hold unless the process exits 0 and one fresh JSON result has `exit_code` 0 and boolean `both_traces_checked` true. Review warnings and record whether the comparison changed your decision. Keep all records local.

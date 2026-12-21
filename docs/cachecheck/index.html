@@ -8,11 +8,13 @@
   <link rel="icon" href="../mark.svg">
   <link rel="canonical" href="https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/">
   <meta name="referrer" content="no-referrer">
-  <title>CacheCheck · Compare warm and cold LLM answers</title>
-  <meta name="description" content="Inspect a synthetic LLM release regression hidden by a flat accuracy score. Compare repeated replies and cache counters across two builds.">
+  <title>CacheCheck · Check scores, ranking stability and restarts</title>
+  <meta name="description" content="Explore release regressions, ranking changes across cache settings, and saved chats after a cold restart. Compare local model evidence and synthetic examples.">
   <link rel="stylesheet" href="style.css">
   <script defer src="trials.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="observations.js"></script>
+  <script defer src="experiments.js"></script>
 </head>
 <body>
   <div class="toolkit-bar"><a href="../">← All four tools</a><a href="../integration.html#cachecheck">Integration</a><a href="../evidence.html#cachecheck">Research</a></div>
@@ -26,15 +28,21 @@
             <path d="m19 24 3.5 3.5L30 19" stroke="#97f3c3" stroke-width="3"/>
           </g>
         </svg>
-        CacheCheck
+        CacheCheck <small>0.6.0</small>
       </div>
       <nav aria-label="Getting started">
-        <a href="#replay">Local replay</a>
-        <a class="action" href="https://github.com/aditi-p31/cache-divergence-study/blob/7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job" target="_blank" rel="noopener noreferrer">Check your release <span aria-hidden="true">↗</span></a>
+        <a href="https://aditi-p31.github.io/llm-evaluation-toolkit/" target="_blank" rel="noopener noreferrer">Toolkit</a>
+        <a class="action" href="https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job" target="_blank" rel="noopener noreferrer">Check your release <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
   <main class="wrap">
+    <nav id="examples" aria-label="Choose an example" hidden>
+      <a id="scores" href="#scores" aria-current="page" aria-controls="scores-panel">Release scores</a>
+      <a id="order" href="#order" aria-controls="order-panel">Ranking order</a>
+      <a id="replay" href="#replay" aria-controls="replay-panel">Chat replay</a>
+    </nav>
+    <div id="scores-panel">
     <h1>Which answers regressed?</h1>
     <p class="intro">Compare two releases of a warehouse assistant on 10 synthetic bin lookups. Each release answers twice with a warm cache and twice on a cold control. <a href="https://huggingface.co/spaces/aditiPatodiya/cachecheck/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">Read the walkthrough</a></p>
     <noscript>Enable JavaScript to explore the trials. The local replay below works without it.</noscript>
@@ -89,14 +97,14 @@
       </section>
       <details id="raw">
         <summary>View the Python comparison result</summary>
-        <p>These are saved outputs of <code>check.py --locate</code> with CacheCheck 0.5.1. Only the flat accuracy trial uses the original example unchanged. Keep plan positions private in a real run.</p>
+        <p>These are saved outputs of <code>check.py --locate</code> with CacheCheck 0.6.0. Only the flat accuracy trial uses the original example unchanged. Keep plan positions private in a real run.</p>
         <pre tabindex="0" id="report"></pre>
       </details>
     </section>
-    <section class="bottom" id="replay" aria-label="Use CacheCheck locally">
+    <section class="bottom" id="local-scores" aria-label="Use CacheCheck locally">
       <div>
         <h2>Replay the flat score</h2>
-        <p><a href="https://huggingface.co/spaces/aditiPatodiya/cachecheck/blob/main/GUIDE.md#reproduce-the-decision-locally" target="_blank" rel="noopener noreferrer">Download just the tool</a> or start from the root of the <a href="https://github.com/aditi-p31/cache-divergence-study/tree/7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e/cachecheck/examples/answer_key" target="_blank" rel="noopener noreferrer">pinned repository</a>. Use Python 3.8+ in a POSIX shell. No package install or GPU is needed.</p>
+        <p><a href="https://huggingface.co/spaces/aditiPatodiya/cachecheck/blob/main/GUIDE.md#reproduce-the-decision-locally" target="_blank" rel="noopener noreferrer">Download just the tool</a> or start from the root of the <a href="https://github.com/aditi-p31/cache-divergence-study/tree/cachecheck-v0.6.0/cachecheck/examples/answer_key" target="_blank" rel="noopener noreferrer">pinned repository</a>. Use Python 3.8+ in a POSIX shell. No package install or GPU is needed.</p>
         <pre tabindex="0"><code>cd cachecheck/examples/answer_key
 python3 -IB demo.py
 python3 -IB rehearse.py</code></pre>
@@ -105,15 +113,158 @@ python3 -IB rehearse.py</code></pre>
       <div>
         <h2>Before a real rollout</h2>
         <p>A loss or new disagreement in correctness between warm and cold requires review even when both scores meet the minimum. These invented replies cannot establish the cause.</p>
-        <p>Use the <a href="https://github.com/aditi-p31/cache-divergence-study/blob/7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job" target="_blank" rel="noopener noreferrer">trusted collector workflow</a> to verify traces for both builds. Require process exit 0 and a fresh result with <code>exit_code</code> 0 and <code>both_traces_checked</code> set to boolean <code>true</code>. Review warnings before deciding.</p>
+        <p>Use the <a href="https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job" target="_blank" rel="noopener noreferrer">trusted collector workflow</a> to verify traces for both builds. Require process exit 0 and a fresh result with <code>exit_code</code> 0 and <code>both_traces_checked</code> set to boolean <code>true</code>. Review warnings before deciding.</p>
       </div>
     </section>
-    <p class="scope">This browser demo reads only bundled synthetic examples. It makes no model calls and accepts no uploads.</p>
+    </div>
+    <section id="order-panel" aria-labelledby="order-title" hidden>
+      <h1 id="order-title">Can a first pass already be warm?</h1>
+      <p class="intro">Two price questions shared a prefix. A local Qwen model ranked the offers four times per session. Move the affected question behind its control, then compare caching on and off.</p>
+      <div class="source-line"><span>Recorded model outputs</span> 64 requests · Invented price questions · Qwen2.5-Coder 0.5B</div>
+      <div id="order-options" class="options">
+        <fieldset>
+          <legend>Question order</legend>
+          <div class="choices">
+            <label><input type="radio" name="direction" value="forward" checked><span>Probe first</span></label>
+            <label><input type="radio" name="direction" value="reverse"><span>Control first</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Inspect</legend>
+          <div class="choices">
+            <label><input type="radio" name="question" value="a1" checked><span>Probe</span></label>
+            <label><input type="radio" name="question" value="c1"><span>Control</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Server launch order</legend>
+          <div class="choices">
+            <label><input type="radio" name="launch" value="0" checked><span>On then off</span></label>
+            <label><input type="radio" name="launch" value="1"><span>Off then on</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="result" role="status" aria-atomic="true">
+        <div class="decision">
+          <div class="eyebrow" id="position"></div>
+          <h2 id="rank-result"></h2>
+          <p id="rank-reason"></p>
+        </div>
+        <div class="metrics">
+          <div class="pair-stats">
+            <div><strong id="rank-differences"></strong>Passes with different rankings across settings</div>
+            <div><strong id="rank-hits"></strong>Cached prompt tokens on the first enabled pass</div>
+          </div>
+        </div>
+      </div>
+      <div class="title-row">
+        <h2>Rankings by pass</h2>
+        <p class="legend">Each letter represents one offer, ordered by the model.</p>
+      </div>
+      <p id="prices" class="help"></p>
+      <table class="evidence" id="rank-table">
+        <caption class="sr">Rankings and cached tokens by cache setting</caption>
+        <thead><tr><th scope="col">Cache</th><th scope="col">Pass 1</th><th scope="col">Pass 2</th><th scope="col">Pass 3</th><th scope="col">Pass 4</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note">Counts show cached tokens per request. Highlighted rankings differ between settings on that pass. Every ranking here was incorrect by price.</p>
+      <div class="explain">
+        <h3>Would repeated passes catch the change?</h3>
+        <p id="pair-counts"></p>
+        <p>Reversing the server launch order reproduced both patterns. One small model and two questions cannot establish cause or how often this occurs.</p>
+      </div>
+      <details>
+        <summary>View the Python serial comparison</summary>
+        <p>Both questions appear in each saved report. <code>affected</code> is the probe, <code>control</code> is the matched question.</p>
+        <pre id="rank-report" tabindex="0"></pre>
+      </details>
+      <section class="bottom" aria-label="Reproduce the ranking example">
+        <div>
+          <h2>Check the recorded data</h2>
+          <pre tabindex="0"><code>python3 -m pip install llm-cachecheck==0.6.0
+llm-cachecheck-serial demo</code></pre>
+          <p>Recomputes both orders offline. <a href="https://github.com/aditi-p31/cache-divergence-study/tree/cachecheck-v0.6.0/cachecheck/examples/serial_trial#recorded-example" target="_blank" rel="noopener noreferrer">See the experiment and source data</a>.</p>
+        </div>
+        <div>
+          <h2>Try your own study</h2>
+          <p>Use <a href="https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/STABILITY.md" target="_blank" rel="noopener noreferrer">stability</a> for archived rankings or labels across 2–128 passes. For deliberate priming with matched controls, use the <a href="https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/CONTROLS.md" target="_blank" rel="noopener noreferrer">controls protocol</a>.</p>
+          <p>For a serial comparison, verify counters before collecting. Missing telemetry cannot establish a cold start.</p>
+        </div>
+      </section>
+    </section>
+
+    <section id="replay-panel" aria-labelledby="replay-title" hidden>
+      <h1 id="replay-title">Does a restart change the answer?</h1>
+      <p class="intro">Replay the full history or start at request 2. Both paths send the same saved conversation at the restart point. Change the example to see when the comparison becomes inconclusive.</p>
+      <div class="source-line"><span class="synthetic">Synthetic example</span> Four fresh server runs simulated · Two repeats per path</div>
+      <fieldset id="replay-options">
+        <legend>Scenario</legend>
+        <div class="choices">
+          <label><input type="radio" name="outcome" value="difference" checked><span>Cold answer changes</span></label>
+          <label><input type="radio" name="outcome" value="agreement"><span>Answers agree</span></label>
+          <label><input type="radio" name="outcome" value="drift"><span>Control drifts</span></label>
+        </div>
+      </fieldset>
+      <div class="result" role="status" aria-atomic="true">
+        <div class="decision">
+          <div class="eyebrow" id="chat-status"></div>
+          <h2 id="chat-verdict"></h2>
+          <p id="chat-reason"></p>
+        </div>
+        <div class="metrics">
+          <table>
+            <caption class="sr">Warm and cold replies to the same target request</caption>
+            <thead><tr><th scope="col">Path</th><th scope="col">Reply</th><th scope="col">Cached tokens</th></tr></thead>
+            <tbody id="chat-result"></tbody>
+          </table>
+          <p class="metric-note">The original run answered “Summer.” on request 2.</p>
+        </div>
+      </div>
+      <div class="title-row"><h2>What the server receives</h2></div>
+      <div class="steps">
+        <section>
+          <div class="eyebrow">01 · Warm path only</div>
+          <h3>Which season follows winter?</h3>
+          <p>The first request returns “Spring.” The server can now reuse part of the conversation.</p>
+        </section>
+        <section>
+          <div class="eyebrow">02 · Both paths</div>
+          <h3>And next?</h3>
+          <p>This request includes the original question, the recorded “Spring.” reply and the follow-up. A fresh cold server starts here.</p>
+        </section>
+      </div>
+      <h3>Repeated runs at request 2</h3>
+      <table id="run-table" class="evidence">
+        <caption class="sr">Replies and cache use at the restart point</caption>
+        <thead><tr><th scope="col">Run</th><th scope="col">1 · Warm</th><th scope="col">2 · Cold</th><th scope="col">3 · Cold</th><th scope="col">4 · Warm</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note">Each run starts on a fresh server. A repeatable difference on saved requests cannot predict later agent actions or task success.</p>
+      <details>
+        <summary>View the Python replay comparison</summary>
+        <p>The first scenario uses the installed demo. The others change only the simulated replies at request 2.</p>
+        <pre id="chat-report" tabindex="0"></pre>
+      </details>
+      <section class="bottom" aria-label="Reproduce the chat example">
+        <div>
+          <h2>Run the offline example</h2>
+          <pre tabindex="0"><code>python3 -m pip install llm-cachecheck==0.6.0
+llm-cachecheck-replay demo</code></pre>
+          <p>The demo exits 0 when it reproduces the expected comparison exit 1.</p>
+        </div>
+        <div>
+          <h2>Check your own chat</h2>
+          <p>Use the <a href="https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/REPLAY.md" target="_blank" rel="noopener noreferrer">restart guide</a> to validate a private plan and collect runs on dedicated local servers. Keep the original tool results fixed. CacheCheck never executes tool calls.</p>
+        </div>
+      </section>
+    </section>
+    <p class="scope">All examples run in your browser with bundled data. No model calls or uploads.</p>
   </main>
   <footer class="wrap">
     <a href="https://huggingface.co/aditiPatodiya" target="_blank" rel="noopener noreferrer">Aditi Patodiya</a>
     <a href="https://github.com/aditi-p31/cache-divergence-study/tree/main/cachecheck" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://pypi.org/project/llm-cachecheck/0.5.1/" target="_blank" rel="noopener noreferrer">PyPI</a>
+    <a href="https://pypi.org/project/llm-cachecheck/0.6.0/" target="_blank" rel="noopener noreferrer">PyPI</a>
+    <a href="https://doi.org/10.1109/ACCESS.2026.3749922" target="_blank" rel="noopener noreferrer">IEEE Access paper</a>
     <a href="https://huggingface.co/datasets/aditiPatodiya/cache-divergence-llm-serving" target="_blank" rel="noopener noreferrer">Study dataset</a>
     <a href="https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3" target="_blank" rel="noopener noreferrer">Tool collection</a>
   </footer>

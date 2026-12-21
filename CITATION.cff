@@ -6,7 +6,7 @@ authors:
   - family-names: Patodiya
     given-names: Aditi
     orcid: "https://orcid.org/0009-0002-3162-4863"
-version: "1.0.0"
+version: "1.1.0"
 license: MIT
 repository-code: "https://github.com/aditi-p31/llm-evaluation-toolkit"
 url: "https://aditi-p31.github.io/llm-evaluation-toolkit/"

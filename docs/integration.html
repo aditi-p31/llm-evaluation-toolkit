@@ -60,13 +60,54 @@
 </tbody>
 </table></div>
 <h2 id="set-up-the-examples">Set up the examples</h2>
-<p>Download <a href="https://github.com/aditi-p31/llm-evaluation-toolkit/releases/download/v1.0.0/Four-tool-trial.zip">Four-tool-trial.zip</a> and compare its SHA-256 with the trusted <a href="https://github.com/aditi-p31/llm-evaluation-toolkit/releases/download/v1.0.0/SHA256SUMS">release checksums</a>. Extract the full folder and open <code>START.html</code> for the offline demos.</p>
+<p>Download <a href="downloads/v1.1.0/Four-tool-trial.zip">Four-tool-trial.zip</a> and compare its SHA-256 with the trusted <a href="downloads/v1.1.0/SHA256SUMS.txt">release checksums</a>. Extract the full folder and open <code>START.html</code> for the offline demos.</p>
 <p>For the commands below, start in the extracted <code>Four-tool-trial</code> folder with a POSIX shell and Python 3.9 or newer. The examples use bundled data and need no network, GPU or additional packages. If you downloaded a single kit, follow the commands in its own <code>START.html</code>. Use the linked project instructions for live checks.</p>
 <div class="section-title"><h2 id="cachecheck">CacheCheck</h2><a href="cachecheck/">Try CacheCheck <span aria-hidden="true">→</span></a></div>
+<h3 id="compare-repeated-requests-and-restarts">Compare repeated requests and restarts</h3>
+<p>Run these <strong>CacheCheck 0.6.0</strong> examples offline from the extracted combined folder.</p>
+<pre><code class="language-sh">python3 -EBS cachecheck/cachecheck/serial_trial.py demo
+python3 -EBS cachecheck/cachecheck/stability.py demo
+python3 -EBS cachecheck/cachecheck/controls.py demo
+python3 -EBS cachecheck/cachecheck/replay.py demo
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>What to look for</th>
+<th>Apply it privately</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="cachecheck/#order">Serial order</a></td>
+<td>In 64 recorded observations the same question disagrees on 3 of 4 passes when first, 4 of 4 when second.</td>
+<td><a href="https://github.com/aditi-p31/cache-divergence-study/tree/cachecheck-v0.6.0/cachecheck/examples/serial_trial#verify-the-counters-first">Verify the counters</a> and use separate fresh processes in the same request order.</td>
+</tr>
+<tr>
+<td>Stability</td>
+<td>Two synthetic probes change, yielding six disagreements in twelve comparisons.</td>
+<td><a href="https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/STABILITY.md">Declare all expected probes</a> before exporting rankings or categories.</td>
+</tr>
+<tr>
+<td>Matched controls</td>
+<td>Only one probe shows a repeatable split in the synthetic pair.</td>
+<td><a href="https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/CONTROLS.md">Counterbalance condition order</a> when deliberately priming each probe.</td>
+</tr>
+<tr>
+<td><a href="cachecheck/#replay">Cold restart</a></td>
+<td>The first synthetic difference appears at request 2.</td>
+<td><a href="https://github.com/aditi-p31/cache-divergence-study/blob/cachecheck-v0.6.0/cachecheck/REPLAY.md">Replay a fixed transcript</a> on a fresh local server per run, with at least two runs per arm.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The examples exit 0 after reproducing the expected results. For a real comparison with these commands, exit 0 means agreement, 1 flags a difference and 2 indicates invalid or inconclusive evidence. Keep private traces local. An absent cache counter cannot verify a cold request.</p>
+<p>To get the installed commands in a fresh environment, run <code>python3 -m pip install llm-cachecheck==0.6.0</code> from <a href="https://pypi.org/project/llm-cachecheck/0.6.0/">PyPI</a>. The package commands are <code>llm-cachecheck-serial</code>, <code>llm-cachecheck-stability</code>, <code>llm-cachecheck-controls</code> and <code>llm-cachecheck-replay</code>.</p>
+<h3 id="review-a-release-with-an-answer-key">Review a release with an answer key</h3>
 <pre><code class="language-sh">(cd cachecheck &amp;&amp; python3 -IB cachecheck/examples/answer_key/rehearse.py)
 </code></pre>
 <p><strong>Expect</strong> three synthetic jobs. The corrected responses pass. A new error blocks a release even though warm accuracy stays at 9/10. A cache hit on a cold control invalidates the comparison before it writes JUnit. The rehearsal succeeds when all three cases behave as expected.</p>
-<p><strong>For a release</strong>, freeze the answer key and run each question in warm, cold, cold, warm order on both builds. Use <a href="https://github.com/aditi-p31/cache-divergence-study/blob/7c5a7771a28c2edec65e8da2ef8e9e66ff5f228e/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job">the trusted collector</a> with independent serving records for both builds. Require process exit 0, a fresh JSON result with <code>exit_code</code> 0 and <code>both_traces_checked</code> set to boolean <code>true</code>. Hold on missing evidence. A repeated response alone cannot tell you whether a cache hit occurred.</p>
+<p><strong>For a release</strong>, freeze the answer key and run each question in warm, cold, cold, warm order on both builds. Use <a href="https://github.com/aditi-p31/cache-divergence-study/blob/4ff919cdaed01d4d233f1d162fd9f8fdb0238b13/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job">the trusted collector</a> with independent serving records for both builds. Require process exit 0, a fresh JSON result with <code>exit_code</code> 0 and <code>both_traces_checked</code> set to boolean <code>true</code>. Hold on missing evidence. A repeated response alone cannot tell you whether a cache hit occurred.</p>
 <div class="section-title"><h2 id="quantcheck">QuantCheck</h2><a href="quantcheck/">Try QuantCheck <span aria-hidden="true">→</span></a></div>
 <pre><code class="language-sh">(cd quantcheck &amp;&amp; sh trial.sh)
 </code></pre>
@@ -90,6 +131,6 @@
 
 </main>
 <footer><div class="wrap spread"><span>© 2026 <a href="https://github.com/aditi-p31">Aditi Patodiya</a></span>
-<nav aria-label="Resources"><a href="https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3">Hugging Face ↗</a><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/releases/tag/v1.0.0">Release files</a><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/blob/main/NOTICE.md">Attribution</a></nav></div></footer>
+<nav aria-label="Resources"><a href="https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3">Hugging Face ↗</a><a href="index.html#offline">Release files</a><a href="https://github.com/aditi-p31/llm-evaluation-toolkit/blob/main/NOTICE.md">Attribution</a></nav></div></footer>
 </body>
 </html>
