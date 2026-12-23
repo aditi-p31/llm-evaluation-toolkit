@@ -70,6 +70,7 @@ footer{border-top:1px solid var(--line);padding:1.75rem 0;background:white;color
 .page{max-width:810px;margin:0 auto;padding:3.75rem 0;overflow-wrap:anywhere}
 .page h1{font-size:clamp(2rem,4.1vw,3.1rem);margin-bottom:1.55rem}
 .page h2{font-size:1.82rem;scroll-margin-top:1.5rem}
+#current-installations + p + .scroll td:last-child{white-space:nowrap}
 .page h2:target{background:#fff1b8}
 .section-title,.page>h2{border-top:1px solid var(--line);margin:2.35rem 0 1rem;padding-top:1.6rem}
 .page p{color:#293f4b;margin:1rem 0;line-height:1.68}

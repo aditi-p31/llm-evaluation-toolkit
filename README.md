@@ -13,7 +13,11 @@ Choose a question below. Each demo runs in your browser with recorded or synthet
 | Would two coding agents following different guides run the same tests? | [Context Clash](https://aditi-p31.github.io/llm-evaluation-toolkit/context-clash/) | [Review a pull request](guides/integration.md#context-clash) |
 | Which tasks would we lose to save energy? | [JoulePick](https://aditi-p31.github.io/llm-evaluation-toolkit/joulepick/) | [Review a measured run](guides/integration.md#joulepick) |
 
-### CacheCheck 0.7.0
+## Use the current tools
+
+[Start with the latest packages](guides/integration.md#current-installations) for new projects. Each demo also links to its original version so you can reproduce it.
+
+### Archived CacheCheck 0.7.0 examples
 
 [Check a shortlist or a support queue](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#study). In one price trial, three of eight paired rankings changed. The winner never changed, but the top-two set changed three times. In a routing example, a model repeatedly sent one ticket to the wrong team. Check correctness as well as agreement before a rollout.
 
@@ -45,3 +49,7 @@ The builder verifies each archive against the pinned checksums, recomputes the h
 Created by **Aditi Patodiya** · [Hugging Face collection](https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3) · [Cite the toolkit](CITATION.cff)
 
 Original toolkit code is [MIT licensed](LICENSE). Included software and study data retain their own licenses. See [credits and data sources](NOTICE.md) and the [pinned file list](kit/sources.json).
+
+## Check navigation and local examples
+
+Run `python3 site/check.py` to check local links, archive digests and all four install recipes. With all four tools installed in a fresh environment, add `--bin .venv/bin` to exercise the offline first commands. These checks use only local files and the selected environment.

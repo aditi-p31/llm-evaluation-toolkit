@@ -17,7 +17,7 @@ VERSION = "v1.2.0"
 DOWNLOADS = "downloads/" + VERSION + "/"
 COLLECTION = "https://huggingface.co/collections/aditiPatodiya/llm-reliability-and-efficiency-toolkit-6b281893b00bd45ef88f7da3"
 APPLICATIONS = {
-    "cachecheck": ("CacheCheck", "Serving · 0.7.0", "Did caching change a decision?",
+    "cachecheck": ("CacheCheck", "Model serving", "Did caching change a decision?",
                    "Compare a winner with a shortlist."),
     "quantcheck": ("QuantCheck", "Model evaluation", "Did a smaller model lose a skill?",
                    "Compare 327 GGUF files on coding tasks or find an exact text mismatch in a support router."),
@@ -72,13 +72,21 @@ def demo(z, slug):
             save(dest / file, z.read(path))
     src = z.read(prefix + "index.html").decode()
     icon = re.search(r"<svg\b.*?</svg>", src, re.S).group()
+    # Keep the archived demonstrations intact and distinguish their pinned
+    # release from the install path for new projects.
+    if slug == "cachecheck":
+        src = src.replace("CacheCheck <small>0.7.0</small>", "CacheCheck")
+        src = src.replace("Check your release <span", "Replay 0.7.0 <span")
+        src = src.replace(">PyPI</a>", ">PyPI 0.7.0</a>")
+    if slug == "context-clash":
+        src = src.replace("Get the checker ↗", "Get demo version 0.4.0 ↗")
     if slug == "joulepick":
         src = src.replace("../START.html", "../integration.html#joulepick").replace(
             "Back to field guide", "Run a private trial").replace("This offline viewer", "This viewer").replace(
             "code models offline", "code models").replace("The field guide", "The integration guide")
     src = re.sub(r' *<meta http-equiv="Content-Security-Policy"[^>]+>\n', "", src)
     nav = (f'<div class="toolkit-bar"><a href="../">← All four tools</a>'
-           f'<a href="../integration.html#{slug}">Integration</a>'
+           f'<a href="../integration.html#{slug}">Try locally</a>'
            f'<a href="../evidence.html#{slug}">Research</a></div>')
     meta = (CSP + '\n  <link rel="stylesheet" href="../bar.css">'
             '\n  <link rel="icon" href="../mark.svg">'
@@ -186,5 +194,6 @@ def build(path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("combined", type=Path, help="Verified offline kit directory or Four-tool-trial.zip")
+    parser.add_argument("combined", type=Path, nargs="?", default=TARGET / DOWNLOADS,
+                        help="Verified offline kit directory or Four-tool-trial.zip (default: current release)")
     build(parser.parse_args().combined)

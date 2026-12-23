@@ -4,6 +4,10 @@
 
 Pick a pending decision. Write down what your usual review would recommend, what must keep working and what would change your mind. Run the matching exercise first, then try the check privately with your own inputs.
 
+## Current installations
+
+Start in a fresh virtual environment. Select a tool for the current install command. The archived exercises keep the original versions and inputs.
+
 | Your decision | Start here |
 |---|---|
 | Roll out a change to a serving stack | [CacheCheck](#cachecheck) |
@@ -15,9 +19,20 @@ Pick a pending decision. Write down what your usual review would recommend, what
 
 Download [Four-tool-trial.zip](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.2.0/Four-tool-trial.zip) and compare its SHA-256 with the trusted [release checksums](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.2.0/SHA256SUMS.txt). Extract the full folder and open `START.html` for the offline demos.
 
-For the commands below, start in the extracted `Four-tool-trial` folder with a POSIX shell and Python 3.9 or newer. The examples use bundled data and need no network, GPU or additional packages. If you downloaded a single kit, follow the commands in its own `START.html`. Use the linked project instructions for live checks.
+For each archived exercise, start in the extracted `Four-tool-trial` folder with a POSIX shell and Python 3.9 or newer. The examples use bundled data and need no network, GPU or additional packages. If you downloaded a single kit, follow the commands in its own `START.html`. Use the linked project instructions for live checks.
 
 ## CacheCheck
+
+### Try CacheCheck locally
+
+Install the [current package](https://pypi.org/project/llm-cachecheck/) and check the first command.
+
+```sh
+python3 -m pip install llm-cachecheck
+llm-cachecheck-demo
+```
+
+Replay saved answers without connecting to a model. On a live server, verify cache use before attributing a difference to caching. [Check your server](https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/README.md#check-your-own-server).
 
 ### Compare repeated requests and restarts
 
@@ -43,7 +58,7 @@ python3 -EBS cachecheck/cachecheck/doctor.py demo
 
 The examples exit 0 after reproducing the expected results. For a real comparison with these commands, exit 0 means agreement, 1 flags a difference or an incorrect answer in a scored study and 2 indicates invalid or inconclusive evidence. Keep private traces local. An absent cache counter cannot verify a cold request.
 
-To get the installed commands in a fresh environment, run `python3 -m pip install llm-cachecheck==0.7.0` from [PyPI](https://pypi.org/project/llm-cachecheck/0.7.0/). Start a private example in a new folder.
+To reproduce this archived trial, use a separate environment and run `python3 -m pip install llm-cachecheck==0.7.0` from [PyPI](https://pypi.org/project/llm-cachecheck/0.7.0/). Start a private example in a new folder.
 
 ```sh
 llm-cachecheck serial init trial --example routing --passes 5
@@ -63,6 +78,19 @@ Choose `search` or `prices` in place of `routing` for a ranking job. Review the 
 
 ## QuantCheck
 
+### Try QuantCheck locally
+
+Install the [current package](https://pypi.org/project/llm-quantcheck/) and check the first command.
+
+```sh
+python3 -m pip install llm-quantcheck
+quantcheck demo
+```
+
+Compare saved model answers offline. The command is `quantcheck`, but the PyPI package is `llm-quantcheck`. [Check a model file or endpoint](https://github.com/aditi-p31/quantcheck#check-your-own-model).
+
+### Archived QuantCheck example
+
 ```sh
 (cd quantcheck && sh trial.sh)
 ```
@@ -73,6 +101,19 @@ Choose `search` or `prices` in place of `routing` for a ranking job. Review the 
 
 ## Context Clash
 
+### Try Context Clash locally
+
+Install the [current package](https://pypi.org/project/context-clash/) and check the first command.
+
+```sh
+python3 -m pip install context-clash
+context-clash --list-agents
+```
+
+List supported guides. Then run `context-clash .` in your project. Review folder scope before acting on a finding. Keep reports private. [Check a repository](https://github.com/aditi-p31/context-clash#try-it-on-your-project).
+
+### Archived Context Clash example
+
 ```sh
 (cd context-clash && python3 -ISB examples/replay_package.py downloads/v0.4.0/context-clash-review.pyz)
 ```
@@ -82,6 +123,19 @@ Choose `search` or `prices` in place of `routing` for a ranking job. Review the 
 **For a pull request**, start with the [advisory Action](https://github.com/aditi-p31/context-clash/blob/f5ee065024311a95ada6f2a0ac26957763d71998/docs/action.md#add-the-check) if reviewers can see repository paths. Include relevant package manifests in path filters. Check scan completeness and read both instructions in their working directories. A quiet scan can miss conflicts. Keep full CLI output private because it can include ignored files and guide text.
 
 ## JoulePick
+
+### Try JoulePick locally
+
+Install the [current package](https://pypi.org/project/joulepick/) and check the first command.
+
+```sh
+python3 -m pip install joulepick
+joulepick own-tasks --help
+```
+
+Start with the mock run before downloading models. It tests the workflow without measuring energy. Review model identities and uncertainty before choosing a file. [Try a simulated workload](https://github.com/aditi-p31/joulepick/blob/main/docs/own-tasks.md#try-it-without-a-model).
+
+### Archived JoulePick example
 
 ```sh
 (cd joulepick && python3 -ISB examples/paired_csv.py src/joulepick/data/p1_per_task_energy.csv 3b_q5_K_M 3b_q4_K_M 542)
