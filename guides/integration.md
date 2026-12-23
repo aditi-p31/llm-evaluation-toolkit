@@ -25,7 +25,9 @@ For each archived exercise, start in the extracted `Four-tool-trial` folder with
 
 ### Try CacheCheck locally
 
-Install the [current package](https://pypi.org/project/llm-cachecheck/) and check the first command.
+Install the [current package](https://pypi.org/project/llm-cachecheck/) in a fresh environment. These steps were checked with [CacheCheck 0.12.0](https://pypi.org/project/llm-cachecheck/0.12.0/).
+
+Run `llm-cachecheck help` to choose a workflow. The [menu](https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/README.md#choose-a-workflow) includes replay and upgrade checks. Older scripts can keep the hyphenated commands.
 
 ```sh
 python3 -m pip install llm-cachecheck
@@ -80,7 +82,9 @@ Choose `search` or `prices` in place of `routing` for a ranking job. Review the 
 
 ### Try QuantCheck locally
 
-Install the [current package](https://pypi.org/project/llm-quantcheck/) and check the first command.
+Install the [current package](https://pypi.org/project/llm-quantcheck/) in a fresh environment. These steps were checked with [QuantCheck 3.8.1](https://pypi.org/project/llm-quantcheck/3.8.1/).
+
+[Repeat a quick check](https://github.com/aditi-p31/quantcheck/blob/main/docs/quick.md#ask-three-times) to find intermittent failures. For tool calls, use [`--reported-model`](https://github.com/aditi-p31/quantcheck/blob/main/docs/tools.md) to stop if a reply names a different model.
 
 ```sh
 python3 -m pip install llm-quantcheck
@@ -103,7 +107,9 @@ Compare saved model answers offline. The command is `quantcheck`, but the PyPI p
 
 ### Try Context Clash locally
 
-Install the [current package](https://pypi.org/project/context-clash/) and check the first command.
+Install the [current package](https://pypi.org/project/context-clash/) in a fresh environment. These steps were checked with [Context Clash 0.5.1](https://pypi.org/project/context-clash/0.5.1/).
+
+When comparing commands, check the working directory. For example, the same script name in `apps/web` and `apps/api` can refer to different tasks. [Try a package change](https://github.com/aditi-p31/context-clash/blob/main/docs/action-details.md#replay-a-package-change-offline).
 
 ```sh
 python3 -m pip install context-clash
@@ -126,14 +132,16 @@ List supported guides. Then run `context-clash .` in your project. Review folder
 
 ### Try JoulePick locally
 
-Install the [current package](https://pypi.org/project/joulepick/) and check the first command.
+Install the [current package](https://pypi.org/project/joulepick/) in a fresh environment. These steps were checked with [JoulePick 0.3.0](https://pypi.org/project/joulepick/0.3.0/).
+
+Use [`--strict-decision`](https://github.com/aditi-p31/joulepick/blob/main/docs/own-tasks-reference.md#strict-budget-decisions) with `--budget-gb` to withhold a recommendation when the measurements are inconclusive.
 
 ```sh
 python3 -m pip install joulepick
 joulepick own-tasks --help
 ```
 
-Start with the mock run before downloading models. It tests the workflow without measuring energy. Review model identities and uncertainty before choosing a file. [Try a simulated workload](https://github.com/aditi-p31/joulepick/blob/main/docs/own-tasks.md#try-it-without-a-model).
+For the mock run and your own tasks on macOS or Linux, Python 3.9 or newer with `python3 -m pip install --no-deps joulepick` is enough. Start with the mock run before downloading models. It tests the workflow without measuring energy. Review model identities and uncertainty before choosing a file. [Try a simulated workload](https://github.com/aditi-p31/joulepick/blob/main/docs/own-tasks.md#try-it-without-a-model).
 
 ### Archived JoulePick example
 

@@ -78,6 +78,9 @@ def demo(z, slug):
         src = src.replace("CacheCheck <small>0.7.0</small>", "CacheCheck")
         src = src.replace("Check your release <span", "Replay 0.7.0 <span")
         src = src.replace(">PyPI</a>", ">PyPI 0.7.0</a>")
+        for marker in ('<pre tabindex="0"><code id="study-command">',
+                       '<pre tabindex="0"><code>python3 -m pip install llm-cachecheck==0.7.0'):
+            src = src.replace(marker, '<p>Use a separate virtual environment for this archived 0.7.0 example.</p>' + marker)
     if slug == "context-clash":
         src = src.replace("Get the checker ↗", "Get demo version 0.4.0 ↗")
     if slug == "joulepick":
