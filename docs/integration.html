@@ -134,7 +134,7 @@ python3 -EBS cachecheck/cachecheck/doctor.py demo
 <p><strong>For a release</strong>, freeze the answer key and run each question in warm, cold, cold, warm order on both builds. Use <a href="https://github.com/aditi-p31/cache-divergence-study/blob/3a7a70aa86cfe741ba21748b45aaadf0b5dd99d7/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job">the trusted collector</a> with independent serving records for both builds. Require process exit 0, a fresh JSON result with <code>exit_code</code> 0 and <code>both_traces_checked</code> set to boolean <code>true</code>. Hold on missing evidence. A repeated response alone cannot tell you whether a cache hit occurred.</p>
 <div class="section-title"><h2 id="quantcheck">QuantCheck</h2><a href="quantcheck/">Try QuantCheck <span aria-hidden="true">→</span></a></div>
 <h3 id="try-quantcheck-locally">Try QuantCheck locally</h3>
-<p>Install the <a href="https://pypi.org/project/llm-quantcheck/">current package</a> in a fresh environment. These steps were checked with <a href="https://pypi.org/project/llm-quantcheck/3.8.1/">QuantCheck 3.8.1</a>.</p>
+<p>Install the <a href="https://pypi.org/project/llm-quantcheck/">current package</a> in a fresh environment. These steps were checked with <a href="https://pypi.org/project/llm-quantcheck/3.8.2/">QuantCheck 3.8.2</a>.</p>
 <p><a href="https://github.com/aditi-p31/quantcheck/blob/main/docs/quick.md#ask-three-times">Repeat a quick check</a> to find intermittent failures. For tool calls, use <a href="https://github.com/aditi-p31/quantcheck/blob/main/docs/tools.md"><code>--reported-model</code></a> to stop if a reply names a different model.</p>
 <pre><code class="language-sh">python3 -m pip install llm-quantcheck
 quantcheck demo

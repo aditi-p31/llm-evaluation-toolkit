@@ -82,7 +82,7 @@ Choose `search` or `prices` in place of `routing` for a ranking job. Review the 
 
 ### Try QuantCheck locally
 
-Install the [current package](https://pypi.org/project/llm-quantcheck/) in a fresh environment. These steps were checked with [QuantCheck 3.8.1](https://pypi.org/project/llm-quantcheck/3.8.1/).
+Install the [current package](https://pypi.org/project/llm-quantcheck/) in a fresh environment. These steps were checked with [QuantCheck 3.8.2](https://pypi.org/project/llm-quantcheck/3.8.2/).
 
 [Repeat a quick check](https://github.com/aditi-p31/quantcheck/blob/main/docs/quick.md#ask-three-times) to find intermittent failures. For tool calls, use [`--reported-model`](https://github.com/aditi-p31/quantcheck/blob/main/docs/tools.md) to stop if a reply names a different model.
 
