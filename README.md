@@ -1,6 +1,6 @@
 # LLM Reliability & Efficiency Toolkit
 
-**[Try four interactive demos](https://aditi-p31.github.io/llm-evaluation-toolkit/)** · [Download the offline toolkit](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.2.0/Four-tool-trial.zip) · [Read the studies](guides/evidence.md)
+**[Install the tools](https://aditi-p31.github.io/llm-evaluation-toolkit/integration.html#current-installations)** · [Try four interactive demos](https://aditi-p31.github.io/llm-evaluation-toolkit/) · [Offline examples (older versions)](https://aditi-p31.github.io/llm-evaluation-toolkit/downloads/v1.2.0/Four-tool-trial.zip) · [Read the studies](guides/evidence.md)
 
 Two models finish one task apart. Would you switch? In one [recorded comparison](guides/evidence.md#joulepick), the smaller file used 31.4% less energy per solve, gained 19 tasks and lost 20. You can inspect exactly which tasks changed.
 
