@@ -25,7 +25,7 @@ For each archived exercise, start in the extracted `Four-tool-trial` folder with
 
 ### Try CacheCheck locally
 
-Install the [current package](https://pypi.org/project/llm-cachecheck/) in a fresh environment. These steps were checked with [CacheCheck 0.12.0](https://pypi.org/project/llm-cachecheck/0.12.0/).
+Install the [current package](https://pypi.org/project/llm-cachecheck/) in a fresh environment. These steps were checked with [CacheCheck 0.13.0](https://pypi.org/project/llm-cachecheck/0.13.0/).
 
 Run `llm-cachecheck help` to choose a workflow. The [menu](https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/README.md#choose-a-workflow) includes replay and upgrade checks. Older scripts can keep the hyphenated commands.
 
@@ -35,6 +35,18 @@ llm-cachecheck-demo
 ```
 
 Replay saved answers without connecting to a model. On a live server, verify cache use before attributing a difference to caching. [Check your server](https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/README.md#check-your-own-server).
+
+### Compare Inspect AI grades
+
+[Explore the 100-question pilot](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/inspect.html). The score moved one point, but three grades changed in both comparisons.
+
+Use the environment where you run Inspect. Supply [matched logs of one task](https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/INSPECT.md) with per-request cache counts. Replace the filenames below. Keep logs private.
+
+```sh
+llm-cachecheck compare on.eval off.eval --again on2.eval off2.eval
+```
+
+Exit code 0 means no grade change, 1 means at least one change and 2 means no result. A missing cache count is different from a measured zero.
 
 ### Compare repeated requests and restarts
 
@@ -82,13 +94,23 @@ Choose `search` or `prices` in place of `routing` for a ranking job. Review the 
 
 ### Try QuantCheck locally
 
-Install the [current package](https://pypi.org/project/llm-quantcheck/) in a fresh environment. These steps were checked with [QuantCheck 3.8.2](https://pypi.org/project/llm-quantcheck/3.8.2/).
+Install the [current package](https://pypi.org/project/llm-quantcheck/) in a fresh environment. These steps were checked with [QuantCheck 3.9.0](https://pypi.org/project/llm-quantcheck/3.9.0/).
 
 [Repeat a quick check](https://github.com/aditi-p31/quantcheck/blob/main/docs/quick.md#ask-three-times) to find intermittent failures. For tool calls, use [`--reported-model`](https://github.com/aditi-p31/quantcheck/blob/main/docs/tools.md) to stop if a reply names a different model.
 
 ```sh
 python3 -m pip install llm-quantcheck
 quantcheck demo
+```
+
+[Review six support requests with file names hidden](https://aditi-p31.github.io/llm-evaluation-toolkit/quantcheck/label.html). A person may recover a ticket ID even when the parser rejects the reply.
+
+For your [own review](https://github.com/aditi-p31/quantcheck/blob/main/docs/label.md), replace `choice` with a completed `quantcheck sweep` output directory. Open the generated page locally and save your labels. Keep the page private because it includes prompts and replies. Replace `labels.json` with the saved file.
+
+```sh
+quantcheck label choice --words useful,miss,unsure
+quantcheck label choice labels.json
+quantcheck report choice --labels labels.json
 ```
 
 Compare saved model answers offline. The command is `quantcheck`, but the PyPI package is `llm-quantcheck`. [Check a model file or endpoint](https://github.com/aditi-p31/quantcheck#check-your-own-model).
@@ -118,6 +140,18 @@ context-clash --list-agents
 
 List supported guides. Then run `context-clash .` in your project. Review folder scope before acting on a finding. Keep reports private. [Check a repository](https://github.com/aditi-p31/context-clash#try-it-on-your-project).
 
+### Check a package manager change
+
+Suppose `AGENTS.md` says “Package manager: pnpm only” and `CLAUDE.md` still says “Run `yarn lint`.” Check whether both instructions apply to the same package and whether its scripts have an exception.
+
+Try the [standalone 0.5.2.dev1 preview](https://github.com/aditi-p31/context-clash/blob/a55c8bed9a5d3da67e3d5247d2a7dab17ad8884e/downloads/v0.5.2.dev1/context-clash-review.pyz) for this check. Download the raw file, then run the command below with your project path. The browser example and PyPI 0.5.1 predate this rule.
+
+```sh
+python3 context-clash-review.pyz /path/to/project
+```
+
+Look for [`script-manager`](https://github.com/aditi-p31/context-clash/blob/a55c8bed9a5d3da67e3d5247d2a7dab17ad8884e/docs/reference.md#script-commands-and-package-manager-policies). It asks for review and leaves the strong gate unchanged. An install-only rule can coexist with a different script runner. The checker reads instructions without executing the scripts. Keep reports private.
+
 ### Archived Context Clash example
 
 ```sh
@@ -142,6 +176,12 @@ joulepick own-tasks --help
 ```
 
 For the mock run and your own tasks on macOS or Linux, Python 3.9 or newer with `python3 -m pip install --no-deps joulepick` is enough. Start with the mock run before downloading models. It tests the workflow without measuring energy. Review model identities and uncertainty before choosing a file. [Try a simulated workload](https://github.com/aditi-p31/joulepick/blob/main/docs/own-tasks.md#try-it-without-a-model).
+
+### Check the measurement window
+
+Suppose a machine draws a steady 36 W for one second. The first 370 ms use 13.32 J. With 100 ms readings, assigning each whole interval to one phase can give 10.8 or 14.4 J for those same 370 ms. The total still comes to 36 J. This is a synthetic timing example.
+
+Before comparing short phases, check whether the readings and task events use the same clock. If a reading spans a boundary, splitting its energy in proportion to the overlap assumes steady power within that interval. Report that split as an estimate. If timing is uncertain, keep the whole-run figure and omit the phase split. [See how JoulePick handles samples and counters](https://github.com/aditi-p31/joulepick/blob/v0.3.0/src/joulepick/energy.py#L114-L197).
 
 ### Archived JoulePick example
 

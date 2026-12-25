@@ -45,7 +45,7 @@
 <article class="card {{ app.slug }}" id="{{ app.slug }}">
 <div class="spread"><h2>{{app.icon|safe}}{{ app.title }}</h2><span class="tag">{{ app.area }}</span></div>
 <h3>{{app.question}}</h3>
-<p>{% if app.slug == 'cachecheck' %}<a href="cachecheck/#study">Check routing and shortlists</a>, test <a href="cachecheck/#order">request order</a> or <a href="cachecheck/#replay">replay a cold restart</a>.{% else %}{{app.description}}{% endif %}</p>
+<p>{% if app.slug == 'cachecheck' %}<a href="cachecheck/inspect.html">Find three changed grades in 100 questions</a>. <a href="cachecheck/#study">Check routing and shortlists</a>, test <a href="cachecheck/#order">request order</a> or <a href="cachecheck/#replay">replay a cold restart</a>.{% elif app.slug == 'quantcheck' %}<a href="quantcheck/label.html">Judge replies with file names hidden</a>. Compare 327 GGUF files or check exact text in a support router.{% else %}{{app.description}}{% endif %}</p>
 <div class="actions">
 <a class="button" aria-label="Open {{ app.title }} demo" href="{{ app.slug }}/">Open demo <span aria-hidden="true">→</span></a>
 <a aria-label="Run {{app.title}} locally" href="integration.html#{{app.slug}}">Try locally</a>
@@ -64,7 +64,7 @@
 <h2 id="order-title">Same winner. Same shortlist?</h2>
 <p>Three offers cost $18 (A), $6 (B) and $10 (C). Which two should a shopper see? The model always picked A first, even though B was cheapest.</p>
 <p>Choose what your app displays. Then move this question after a similar one and see how many prompt tokens it reused.</p>
-<a href="cachecheck/#study">Try search and support routing <span aria-hidden="true">→</span></a>
+<a href="cachecheck/inspect.html">Find three changed grades in 100 questions</a>. <a href="cachecheck/#study">Try search and support routing <span aria-hidden="true">→</span></a>
 </div>
 <fieldset class="toggle-order">
 <legend>Position of the price question</legend>

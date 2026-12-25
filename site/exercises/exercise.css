@@ -1,0 +1,59 @@
+:root { font: 16px/1.55 system-ui,sans-serif; color: #132736; background: #f4f7f8 }
+* { box-sizing: border-box }
+body { margin: 0; --accent: #005d57; --light: #dbf3ec; overflow-wrap: anywhere }
+.label { --accent: #4233b4; --light: #efedff }
+.wrap { max-width: 920px; width: calc(100% - 32px); margin: auto }
+header { background: white; border-bottom: 1px solid #d9e3e8 }
+header .wrap,.row,.key { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px }
+header .wrap { padding: 16px 0; justify-content: space-between; font-size: .94rem }
+a, .eyebrow { color: var(--accent); font-weight: 680; text-underline-offset: .22em }
+.eyebrow { font: 650 .83rem/1.55 ui-monospace,monospace; text-transform: uppercase; letter-spacing: .06em; margin: 32px 0 10px }
+h1,h2 { line-height: 1.18; letter-spacing: -.036em; margin: 0 }
+h1 { font-size: clamp(1.95rem,5vw,2.9rem) }
+h2 { font-size: 1.35rem; margin-top: 1.1em; line-height: 1.42 }
+.lead { font-size: 1.12rem; max-width: 72ch; margin: .7em 0 1.35em }
+p, .key, #progress { color: #435467 }
+.panel { background: white; padding: clamp(14px,3.4vw,30px); border: 1px solid #d1dee4; border-radius: 16px }
+input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0 .45em 0 0; flex-shrink: 0 }
+label { font-size: .94rem; display: inline-flex; align-items: center; cursor: pointer; min-height: 40px }
+.stats,#answers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 }
+.stats div { background: var(--light); padding: 14px; border-radius: 10px; color: var(--accent) }
+.stats div:nth-child(n+3) { background: #f1f4f8; color: #344859 }
+dt,.key,#progress { font-size: .89rem }
+dd { margin: 3px 0 0; font-size: clamp(1.4rem,3vw,2rem); font-weight: 720; line-height: 1.15; letter-spacing: -.04em }
+#grid { display: grid; grid-template-columns: repeat(20,1fr); gap: 4px; margin: 15px 0 20px; text-align: center; font-size: .9rem; font-weight: 740 }
+#grid button { width: 100%; min-height: 0; margin: 0; border-radius: 4px; padding: 3px 0 }
+.pass { background: #dbf3ec; color: #075d4d }
+.fail { background: #e6eaf1; color: #384863 }
+.flip { background: #ffcf75; color: #743600 }
+.selected { outline: 2px solid #102542 }
+#grid .out { font-size: 0; background: #f6f8f9; color: #475467 }
+.out::after { content: "–"; font-size: .9rem }
+select,button { max-width: 100%; padding: .62em .85em; border-radius: 8px; font: 600 .93rem/1.45 system-ui,sans-serif; cursor: pointer; min-height: 44px }
+select, #reset { border: 1px solid #abbdc9; background: white; color: #192e3b }
+button { border: 1px solid transparent; background: var(--accent); color: white }
+button:not(:disabled):hover { filter: brightness(.88) }
+button:disabled { background: #e3e8ee; color: #45566a; cursor: default }
+button:not(#action) { margin-left: auto }
+:focus-visible { outline: 3px solid #b45808; outline-offset: 3px }
+#detail,#result:not(:empty) { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid #d9e3e8 }
+#result p { margin: .35em 0 }
+#answers { grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 16px }
+fieldset { min-width: 0; margin: 0; border: 1px solid #c9d4df; border-radius: 10px; padding: 8px 14px 14px }
+legend { color: var(--accent); font-weight: 700; padding: 0 5px }
+fieldset label { margin-right: 12px }
+fieldset strong { display: block; color: var(--accent); font-size: .9rem; margin-top: 10px }
+.reply { white-space: pre-wrap; min-height: 7em; margin: .3em 0; padding: 12px; color: #192437; background: var(--light); border-radius: 6px }
+.notes { max-width: 76ch; margin: 32px auto }
+.notes p { margin: .7em 0 }
+pre { background: #162f3c; color: #fff; padding: 15px; border-radius: 8px; overflow-x: auto; font: .9rem/1.7 ui-monospace,monospace }
+@media (max-width:760px) {
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .stats div { padding: 10px }
+  #grid { grid-template-columns: repeat(10,1fr); gap: 2px }
+  .row { gap: 8px }
+  #next { margin-left: 0 }
+  .reply { min-height: 0 }
+  header .wrap { font-size: .86rem }
+  #prompt { font-size: 1.13rem }
+}

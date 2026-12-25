@@ -1,5 +1,6 @@
 """Build the public Pages site from the verified offline browser examples."""
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -32,11 +33,54 @@ SUMMARY = "Explore cached LLM responses, model regressions, conflicting coding i
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
+EXERCISES = {
+    "cachecheck": ("inspect", "GSM8K · Inspect AI", "Which grades changed?",
+                   "The score moved by one point. Compare all 100 questions, then see what happens when you exclude answers that hit the token limit.",
+                   "https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/INSPECT.md"),
+    "quantcheck": ("label", "Blind review", "Would you accept this reply?",
+                   "Review six support requests without seeing the model names. Compare your choices with an exact text check.",
+                   "https://github.com/aditi-p31/quantcheck/blob/main/docs/label.md"),
+}
+
+
+def inspect_rows(path):
+    # Redacted, one-based GSM8K observations from cachecheck-v0.12.0/cachecheck-inspect-gsm8k.
+    if hashlib.sha256(path.read_bytes()).hexdigest() != "a6c942f51f82022854d9c57c7326359ef9e853fe88d576fd36a6e9a8d073a5a7":
+        raise ValueError("Unexpected Inspect pilot data")
+    rows = []
+    for i, raw in enumerate(csv.DictReader(path.read_text(encoding="utf-8").splitlines()), 1):
+        r = {key: int(value) for key, value in raw.items()}
+        if (i != r["position"] or not all(r[k] for k in ("same_prompt_and_length", "A_text_repeats", "B_text_repeats"))
+                or r["A1_B1_different_text"] != r["A2_B2_different_text"]
+                or any(r[a + "1_" + k] != r[a + "2_" + k]
+                       for a in "AB" for k in ("correct", "reused_tokens", "length_stop"))):
+            raise ValueError(f"Repeats disagree at question {i}")
+        rows.append([i, r["A1_correct"], r["B1_correct"], r["A1_reused_tokens"], r["B1_reused_tokens"],
+                     r["A1_length_stop"], r["B1_length_stop"], r["A1_B1_different_text"]])
+    return rows
+
+
+def exercise(env, slug):
+    name, subhead, title, summary, guide = EXERCISES[slug]
+    src = ROOT / "site/exercises"
+    data = inspect_rows(src / "observations.csv") if name == "inspect" else json.loads(
+        (src / "tickets.json").read_text(encoding="utf-8"))
+    html = env.get_template("exercises/exercise.html").render(
+        name=name, title=title, subhead=subhead, summary=summary, guide=guide,
+        tool=APPLICATIONS[slug][0], csp=CSP, url=f"{BASE}{slug}/{name}.html")
+    save(TARGET / slug / (name + ".html"), html + "\n")
+    js = env.get_template("exercises/" + name + ".js").render(data=data)
+    save(TARGET / slug / (name + ".js"), js + "\n")
+    save(TARGET / slug / "exercise.css", (src / "exercise.css").read_bytes())
+
+
 def render_guide(name):
     raw = (ROOT / "guides" / (name + ".md")).read_text(encoding="utf-8")
     title, _, body = raw.strip().split("\n\n", 2)
     body = body.replace("evidence.md", "evidence.html").replace("integration.md", "integration.html")
-    body = body.replace(BASE + DOWNLOADS, DOWNLOADS).replace(BASE + "cachecheck/", "cachecheck/")
+    body = body.replace(BASE + DOWNLOADS, DOWNLOADS)
+    for slug in EXERCISES:
+        body = body.replace(BASE + slug + "/", slug + "/")
     tokens = MD.parse(body)
     for i, token in enumerate(tokens):
         if token.type == "heading_open":
@@ -88,7 +132,11 @@ def demo(z, slug):
             "Back to field guide", "Run a private trial").replace("This offline viewer", "This viewer").replace(
             "code models offline", "code models").replace("The field guide", "The integration guide")
     src = re.sub(r' *<meta http-equiv="Content-Security-Policy"[^>]+>\n', "", src)
-    nav = (f'<div class="toolkit-bar"><a href="../">← All four tools</a>'
+    extra = ""
+    if slug in EXERCISES:
+        name, _, question, *_ = EXERCISES[slug]
+        extra = f'<a href="{name}.html">{question}</a>'
+    nav = (f'<div class="toolkit-bar"><a href="../">← All four tools</a>{extra}'
            f'<a href="../integration.html#{slug}">Try locally</a>'
            f'<a href="../evidence.html#{slug}">Research</a></div>')
     meta = (CSP + '\n  <link rel="stylesheet" href="../bar.css">'
@@ -178,6 +226,8 @@ def build(path):
         orders = measured_orders(z)
         apps = [dict(slug=k, title=v[0], area=v[1], question=v[2], description=v[3],
                      icon=demo(z, k), code=specs[k]["source"]["url"]) for k,v in APPLICATIONS.items()]
+    for slug in EXERCISES:
+        exercise(env, slug)
     for section in ("index", "integration", "evidence"):
         title, article = render_guide(section) if section != "index" else (TITLE, "")
         filename = section + ".html"
@@ -189,6 +239,7 @@ def build(path):
     save(TARGET / "SHA256SUMS.txt", sums)
     save(TARGET / ".nojekyll", "")
     links = ["", "integration.html", "evidence.html"] + [k + "/" for k in APPLICATIONS]
+    links.extend(f"{slug}/{spec[0]}.html" for slug, spec in EXERCISES.items())
     items = "\n".join(f"  <url><loc>{BASE}{part}</loc></url>" for part in links)
     save(TARGET / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + '\n</urlset>\n')

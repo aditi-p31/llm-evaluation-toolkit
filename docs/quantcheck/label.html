@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Would you accept this reply? · QuantCheck</title>
+<meta name="author" content="Aditi Patodiya">
+<meta name="description" content="Review six support requests without seeing the model names. Compare your choices with an exact text check.">
+<link rel="canonical" href="https://aditi-p31.github.io/llm-evaluation-toolkit/quantcheck/label.html">
+<link rel="stylesheet" href="exercise.css">
+<script defer src="label.js"></script>
+</head>
+<body class="label">
+<header><div class="wrap"><a href="index.html">← QuantCheck demos</a><a href="https://github.com/aditi-p31/quantcheck/blob/main/docs/label.md" target="_blank" rel="noopener">Use your own data ↗</a></div></header>
+<main class="wrap">
+<p class="eyebrow">QuantCheck &nbsp; / &nbsp; Blind review</p>
+<h1>Would you accept this reply?</h1>
+<p class="lead">Review six support requests without seeing the model names. Compare your choices with an exact text check.</p>
+<noscript>Enable JavaScript to try this exercise, or use the local commands below.</noscript>
+
+<section class="panel" aria-label="Blind review">
+<div class="row"><label for="task">Example</label><select id="task"></select><button id="reset">Start over</button></div>
+<h2 id="prompt"></h2>
+<p>Could a person recover the requested value from this reply? Judge each different reply once. A parser will also check for an exact match.</p>
+<div id="answers"></div>
+<div class="row"><button id="action" disabled>Reveal the files</button><span id="progress" role="status"></span></div>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="notes">
+<h2>What counts as a useful answer?</h2>
+<p>A reply with extra words might still help a person. An automated ticket router expecting only the ID could reject it. Choose the rule for your use case before you compare files.</p>
+<p>Six invented support requests in English, Hindi and Hinglish. The replies came from two Qwen2.5-Coder-Instruct files on an Apple M2. Both use Q4_K_M. Each reply repeated three times at seed 42. This small example compares model sizes and cannot isolate a quantization effect.</p>
+<p>File order is shuffled for each question. Identical answers share one label. Your choices stay in this tab until you reset or reload.</p>
+</section>
+<section class="notes">
+<h2>Review your own sweep</h2>
+<p>Replace <code>choice</code> with the output directory from <code>quantcheck sweep</code>. Keep the generated page private. It contains the prompts and replies.</p>
+<pre tabindex="0">python3 -m pip install -U llm-quantcheck
+quantcheck label choice --words useful,miss,unsure</pre>
+<p>Open the generated page, save the labels and use the saved file in place of <code>labels.json</code>.</p>
+<pre tabindex="0">quantcheck label choice labels.json
+quantcheck report choice --labels labels.json</pre>
+
+<a href="https://github.com/aditi-p31/quantcheck/blob/main/docs/label.md" target="_blank" rel="noopener">Read the QuantCheck guide ↗</a>
+</section>
+</main>
+</body>
+</html>

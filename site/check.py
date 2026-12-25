@@ -1,6 +1,7 @@
 """Offline release checks for the site, links and first commands. No network access required."""
 import argparse
 import hashlib
+import json
 import os
 import subprocess
 import tempfile
@@ -59,6 +60,14 @@ def links():
         for path, target in ((SITE / "index.html", "integration.html#"),
                              (SITE / slug / "index.html", "../integration.html#")):
             require(target + slug in pages[path].links, f"No install route for {slug} from {path}")
+    for slug, name in (("cachecheck", "inspect"), ("quantcheck", "label")):
+        leaf = name + ".html"
+        dest = SITE / slug / leaf
+        for source in ("index.html", "integration.html"):
+            require(slug + "/" + leaf in pages[SITE / source].links, f"Missing {slug} exercise on {source}")
+        require(leaf in pages[SITE / slug / "index.html"].links, f"Missing {slug} exercise")
+        require("index.html" in pages[dest].links and name + ".js" in pages[dest].links,
+                f"Missing return link or script on {leaf}")
     print(f"{len(pages)} pages, {count} local references")
 
 
@@ -72,6 +81,33 @@ def examples():
             digest, name = line.split()
             require(hashlib.sha256((directory/name).read_bytes()).hexdigest() == digest, name)
     print("Archived download checksums verified")
+
+
+def exercises():
+    def data(slug, script, name):
+        js = (SITE / slug / (script + ".js")).read_text(encoding="utf-8")
+        prefix = f"const {name} = "
+        line, = [part for part in js.splitlines() if part.startswith(prefix)]
+        return json.loads(line[len(prefix):-1])
+
+    rows = data("cachecheck", "inspect", "rows")
+    require([row[0] for row in rows] == list(range(1, 101)), "Unexpected Inspect order")
+    require(sum(row[7] for row in rows) == 49, "Unexpected number of different replies")
+    for length, hits, expected in ((False, False, (100, 78, 79, 3)), (True, False, (98, 78, 78, 2)),
+                                   (False, True, (99, 77, 78, 3)), (True, True, (97, 77, 77, 2))):
+        subset = [r for r in rows if not (length and (r[5] or r[6])) and (not hits or r[3] > 0)]
+        actual = (len(subset), sum(r[1] for r in subset), sum(r[2] for r in subset),
+                  sum(r[1] != r[2] for r in subset))
+        require(actual == expected, f"Inspect subset {actual} differs from {expected}")
+
+    tasks = data("quantcheck", "label", "tickets")
+    require(len(tasks) == 6 and sum(len(set(t["answers"])) for t in tasks) == 11,
+            "Unexpected review examples or answer groups")
+    require(all(set(t) == {"prompt", "expected", "tag", "answers"} and len(t["answers"]) == 2
+                for t in tasks), "Unexpected ticket fields")
+    require([sum(t["answers"][i] == t["expected"] for t in tasks) for i in (0, 1)] == [3, 1],
+            "Exact ticket results changed")
+    print("Four Inspect subsets and six blind review examples verified")
 
 
 def commands(bin_dir):
@@ -100,4 +136,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     links()
     examples()
+    exercises()
     commands(args.bin.absolute() if args.bin else None)

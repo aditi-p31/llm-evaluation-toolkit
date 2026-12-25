@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+{{ csp|safe }}
+<title>{{title}} · {{tool}}</title>
+<meta name="author" content="Aditi Patodiya">
+<meta name="description" content="{{summary}}">
+<link rel="canonical" href="{{url}}">
+<link rel="stylesheet" href="exercise.css">
+<script defer src="{{name}}.js"></script>
+</head>
+<body class="{{name}}">
+<header><div class="wrap"><a href="index.html">← {{tool}} demos</a><a href="{{guide}}" target="_blank" rel="noopener">Use your own data ↗</a></div></header>
+<main class="wrap">
+<p class="eyebrow">{{tool}} &nbsp; / &nbsp; {{subhead}}</p>
+<h1>{{title}}</h1>
+<p class="lead">{{summary}}</p>
+<noscript>Enable JavaScript to try this exercise, or use the local commands below.</noscript>
+{% if name == "inspect" %}
+<section class="panel" aria-label="Repeated grades">
+<div class="row">
+<label><input type="checkbox" id="length"> Exclude questions that hit the token limit</label>
+<label><input type="checkbox" id="hits"> Require measured reuse in both A runs</label>
+</div>
+<dl class="stats" aria-live="polite">
+<div><dt>A · cache on</dt><dd id="a"></dd></div>
+<div><dt>B · cache off</dt><dd id="b"></dd></div>
+<div><dt>Changed grades</dt><dd id="flips"></dd></div>
+<div><dt>Changed texts</dt><dd id="texts"></dd></div>
+</dl>
+<div class="key"><strong>Question order</strong> <span>✓ Both correct</span> <span>× Both wrong</span> <span>A / B Only one correct</span> <span>– Excluded</span></div>
+<div id="grid" role="group" aria-label="Select a question on the grid or use the list below"></div>
+<div class="row"><label for="question">Inspect question</label> <select id="question"></select><button id="next">Next grade change →</button></div>
+<p id="detail" role="status"></p>
+</section>
+<section class="notes">
+<h2>What the totals hide</h2>
+<p>Question 3 favored A. Questions 14 and 45 favored B. A ran out of tokens on 14 and B on 63. Excluding those two questions makes the totals equal, but two grades still change. Use the full set as the primary result.</p>
+<p>Four fresh Inspect AI runs used the same order, A then B then B then A. Within each setting the text and grades repeated exactly. A reported 2,096 reused tokens after the first question. B always reported zero. The filters apply to both comparisons.</p>
+<p>One author-run GSM8K pilot with Qwen2.5-3B-Instruct BF16, vLLM 0.33.0, RTX 4090 and a 512-token limit. These are recorded observations from CacheCheck 0.4.0. They cannot establish why a particular answer changed. <a href="https://github.com/aditi-p31/cache-divergence-study/tree/cachecheck-v0.12.0/cachecheck-inspect-gsm8k" target="_blank" rel="noopener">Method and source table ↗</a></p>
+</section>
+<section class="notes">
+<h2>Compare your Inspect logs</h2>
+<p>In your Inspect environment, use matched logs of one task with cache counts. Replace the example filenames below. Give the repeats in the same order as the first pair.</p>
+<pre tabindex="0">python3 -m pip install -U llm-cachecheck
+llm-cachecheck compare on.eval off.eval --again on2.eval off2.eval</pre>
+<p>A changed grade returns exit code 1. A missing result returns 2. Keep raw logs private.</p>
+{% else %}
+<section class="panel" aria-label="Blind review">
+<div class="row"><label for="task">Example</label><select id="task"></select><button id="reset">Start over</button></div>
+<h2 id="prompt"></h2>
+<p>Could a person recover the requested value from this reply? Judge each different reply once. A parser will also check for an exact match.</p>
+<div id="answers"></div>
+<div class="row"><button id="action" disabled>Reveal the files</button><span id="progress" role="status"></span></div>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="notes">
+<h2>What counts as a useful answer?</h2>
+<p>A reply with extra words might still help a person. An automated ticket router expecting only the ID could reject it. Choose the rule for your use case before you compare files.</p>
+<p>Six invented support requests in English, Hindi and Hinglish. The replies came from two Qwen2.5-Coder-Instruct files on an Apple M2. Both use Q4_K_M. Each reply repeated three times at seed 42. This small example compares model sizes and cannot isolate a quantization effect.</p>
+<p>File order is shuffled for each question. Identical answers share one label. Your choices stay in this tab until you reset or reload.</p>
+</section>
+<section class="notes">
+<h2>Review your own sweep</h2>
+<p>Replace <code>choice</code> with the output directory from <code>quantcheck sweep</code>. Keep the generated page private. It contains the prompts and replies.</p>
+<pre tabindex="0">python3 -m pip install -U llm-quantcheck
+quantcheck label choice --words useful,miss,unsure</pre>
+<p>Open the generated page, save the labels and use the saved file in place of <code>labels.json</code>.</p>
+<pre tabindex="0">quantcheck label choice labels.json
+quantcheck report choice --labels labels.json</pre>
+{% endif %}
+<a href="{{guide}}" target="_blank" rel="noopener">Read the {{tool}} guide ↗</a>
+</section>
+</main>
+</body>
+</html>

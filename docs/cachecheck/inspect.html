@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Which grades changed? · CacheCheck</title>
+<meta name="author" content="Aditi Patodiya">
+<meta name="description" content="The score moved by one point. Compare all 100 questions, then see what happens when you exclude answers that hit the token limit.">
+<link rel="canonical" href="https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/inspect.html">
+<link rel="stylesheet" href="exercise.css">
+<script defer src="inspect.js"></script>
+</head>
+<body class="inspect">
+<header><div class="wrap"><a href="index.html">← CacheCheck demos</a><a href="https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/INSPECT.md" target="_blank" rel="noopener">Use your own data ↗</a></div></header>
+<main class="wrap">
+<p class="eyebrow">CacheCheck &nbsp; / &nbsp; GSM8K · Inspect AI</p>
+<h1>Which grades changed?</h1>
+<p class="lead">The score moved by one point. Compare all 100 questions, then see what happens when you exclude answers that hit the token limit.</p>
+<noscript>Enable JavaScript to try this exercise, or use the local commands below.</noscript>
+
+<section class="panel" aria-label="Repeated grades">
+<div class="row">
+<label><input type="checkbox" id="length"> Exclude questions that hit the token limit</label>
+<label><input type="checkbox" id="hits"> Require measured reuse in both A runs</label>
+</div>
+<dl class="stats" aria-live="polite">
+<div><dt>A · cache on</dt><dd id="a"></dd></div>
+<div><dt>B · cache off</dt><dd id="b"></dd></div>
+<div><dt>Changed grades</dt><dd id="flips"></dd></div>
+<div><dt>Changed texts</dt><dd id="texts"></dd></div>
+</dl>
+<div class="key"><strong>Question order</strong> <span>✓ Both correct</span> <span>× Both wrong</span> <span>A / B Only one correct</span> <span>– Excluded</span></div>
+<div id="grid" role="group" aria-label="Select a question on the grid or use the list below"></div>
+<div class="row"><label for="question">Inspect question</label> <select id="question"></select><button id="next">Next grade change →</button></div>
+<p id="detail" role="status"></p>
+</section>
+<section class="notes">
+<h2>What the totals hide</h2>
+<p>Question 3 favored A. Questions 14 and 45 favored B. A ran out of tokens on 14 and B on 63. Excluding those two questions makes the totals equal, but two grades still change. Use the full set as the primary result.</p>
+<p>Four fresh Inspect AI runs used the same order, A then B then B then A. Within each setting the text and grades repeated exactly. A reported 2,096 reused tokens after the first question. B always reported zero. The filters apply to both comparisons.</p>
+<p>One author-run GSM8K pilot with Qwen2.5-3B-Instruct BF16, vLLM 0.33.0, RTX 4090 and a 512-token limit. These are recorded observations from CacheCheck 0.4.0. They cannot establish why a particular answer changed. <a href="https://github.com/aditi-p31/cache-divergence-study/tree/cachecheck-v0.12.0/cachecheck-inspect-gsm8k" target="_blank" rel="noopener">Method and source table ↗</a></p>
+</section>
+<section class="notes">
+<h2>Compare your Inspect logs</h2>
+<p>In your Inspect environment, use matched logs of one task with cache counts. Replace the example filenames below. Give the repeats in the same order as the first pair.</p>
+<pre tabindex="0">python3 -m pip install -U llm-cachecheck
+llm-cachecheck compare on.eval off.eval --again on2.eval off2.eval</pre>
+<p>A changed grade returns exit code 1. A missing result returns 2. Keep raw logs private.</p>
+
+<a href="https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/INSPECT.md" target="_blank" rel="noopener">Read the CacheCheck guide ↗</a>
+</section>
+</main>
+</body>
+</html>

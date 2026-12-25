@@ -17,6 +17,8 @@ Choose a question below. Each demo runs in your browser with recorded or synthet
 
 [Start with the latest packages](guides/integration.md#current-installations) for new projects. Each demo also links to its original version so you can reproduce it.
 
+[Explore 100 grade comparisons](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/inspect.html) or [judge replies with the model names hidden](https://aditi-p31.github.io/llm-evaluation-toolkit/quantcheck/label.html). Both exercises run in your browser. The integration guide covers comparing your own Inspect logs and labeling a QuantCheck sweep.
+
 ### Archived CacheCheck 0.7.0 examples
 
 [Check a shortlist or a support queue](https://aditi-p31.github.io/llm-evaluation-toolkit/cachecheck/#study). In one price trial, three of eight paired rankings changed. The winner never changed, but the top-two set changed three times. In a routing example, a model repeatedly sent one ticket to the wrong team. Check correctness as well as agreement before a rollout.
