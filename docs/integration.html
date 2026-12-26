@@ -66,12 +66,13 @@
 <p>For each archived exercise, start in the extracted <code>Four-tool-trial</code> folder with a POSIX shell and Python 3.9 or newer. The examples use bundled data and need no network, GPU or additional packages. If you downloaded a single kit, follow the commands in its own <code>START.html</code>. Use the linked project instructions for live checks.</p>
 <div class="section-title"><h2 id="cachecheck">CacheCheck</h2><a href="cachecheck/">Try CacheCheck <span aria-hidden="true">→</span></a></div>
 <h3 id="try-cachecheck-locally">Try CacheCheck locally</h3>
-<p>Install the <a href="https://pypi.org/project/llm-cachecheck/">current package</a> in a fresh environment. These steps were checked with <a href="https://pypi.org/project/llm-cachecheck/0.13.0/">CacheCheck 0.13.0</a>.</p>
+<p>Install the <a href="https://pypi.org/project/llm-cachecheck/">current package</a> in a fresh environment. These steps were checked with <a href="https://pypi.org/project/llm-cachecheck/0.14.0/">CacheCheck 0.14.0</a>.</p>
 <p>Run <code>llm-cachecheck help</code> to choose a workflow. The <a href="https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/README.md#choose-a-workflow">menu</a> includes replay and upgrade checks. Older scripts can keep the hyphenated commands.</p>
 <pre><code class="language-sh">python3 -m pip install llm-cachecheck
 llm-cachecheck-demo
 </code></pre>
 <p>Replay saved answers without connecting to a model. On a live server, verify cache use before attributing a difference to caching. <a href="https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/README.md#check-your-own-server">Check your server</a>.</p>
+<p><strong>Did the server actually batch the requests?</strong> Run <code>llm-cachecheck concurrency demo</code> offline. One of two invented requests changes when processed in a shared batch. For your own <a href="https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/CONCURRENCY.md">scheduler comparison</a>, use server records. Matching timestamps alone cannot show which model calls ran together.</p>
 <h3 id="compare-inspect-ai-grades">Compare Inspect AI grades</h3>
 <p><a href="cachecheck/inspect.html">Explore the 100-question pilot</a>. The score moved one point, but three grades changed in both comparisons.</p>
 <p>Use the environment where you run Inspect. Supply <a href="https://github.com/aditi-p31/cache-divergence-study/blob/main/cachecheck/INSPECT.md">matched logs of one task</a> with per-request cache counts. Replace the filenames below. Keep logs private.</p>
@@ -140,7 +141,7 @@ python3 -EBS cachecheck/cachecheck/doctor.py demo
 <p><strong>For a release</strong>, freeze the answer key and run each question in warm, cold, cold, warm order on both builds. Use <a href="https://github.com/aditi-p31/cache-divergence-study/blob/3a7a70aa86cfe741ba21748b45aaadf0b5dd99d7/cachecheck/examples/answer_key/COLLECT.md#require-both-trace-checks-in-one-job">the trusted collector</a> with independent serving records for both builds. Require process exit 0, a fresh JSON result with <code>exit_code</code> 0 and <code>both_traces_checked</code> set to boolean <code>true</code>. Hold on missing evidence. A repeated response alone cannot tell you whether a cache hit occurred.</p>
 <div class="section-title"><h2 id="quantcheck">QuantCheck</h2><a href="quantcheck/">Try QuantCheck <span aria-hidden="true">→</span></a></div>
 <h3 id="try-quantcheck-locally">Try QuantCheck locally</h3>
-<p>Install the <a href="https://pypi.org/project/llm-quantcheck/">current package</a> in a fresh environment. These steps were checked with <a href="https://pypi.org/project/llm-quantcheck/3.9.0/">QuantCheck 3.9.0</a>.</p>
+<p>Install the <a href="https://pypi.org/project/llm-quantcheck/">current package</a> in a fresh environment. These steps were checked with <a href="https://pypi.org/project/llm-quantcheck/3.11.0/">QuantCheck 3.11.0</a>.</p>
 <p><a href="https://github.com/aditi-p31/quantcheck/blob/main/docs/quick.md#ask-three-times">Repeat a quick check</a> to find intermittent failures. For tool calls, use <a href="https://github.com/aditi-p31/quantcheck/blob/main/docs/tools.md"><code>--reported-model</code></a> to stop if a reply names a different model.</p>
 <pre><code class="language-sh">python3 -m pip install llm-quantcheck
 quantcheck demo
@@ -152,6 +153,7 @@ quantcheck label choice labels.json
 quantcheck report choice --labels labels.json
 </code></pre>
 <p>Compare saved model answers offline. The command is <code>quantcheck</code>, but the PyPI package is <code>llm-quantcheck</code>. <a href="https://github.com/aditi-p31/quantcheck#check-your-own-model">Check a model file or endpoint</a>.</p>
+<p><strong>Will a translation keep a price, date or product code intact?</strong> Run <code>quantcheck packs show translation</code> to inspect <a href="https://github.com/aditi-p31/quantcheck/blob/main/docs/packs-reference.md#pack-translation">30 built-in tasks</a> before trying a model. Two growing captions let you check how much displayed text gets rewritten. Read the answers as well as the scores. Literal checks can miss a change of meaning.</p>
 <h3 id="archived-quantcheck-example">Archived QuantCheck example</h3>
 <pre><code class="language-sh">(cd quantcheck &amp;&amp; sh trial.sh)
 </code></pre>
@@ -159,18 +161,19 @@ quantcheck report choice --labels labels.json
 <p><strong>For a release</strong>, <a href="https://github.com/aditi-p31/quantcheck/blob/8ca4a08093b799b030219fee09cc525c8c3d7edb/examples/text/README.md#convert-saved-chat-completions">convert both sets of saved chat completions</a>. The example adapter handles one non-streaming choice per single-turn request. Use <code>raw_one_of</code> when the consumer treats whitespace as significant. Give <a href="https://github.com/aditi-p31/quantcheck/blob/8ca4a08093b799b030219fee09cc525c8c3d7edb/examples/text/ci/README.md#use-your-own-exports">the CI job</a> protected task and export hashes, expected model names and a pass threshold. Propagate every nonzero exit.</p>
 <div class="section-title"><h2 id="context-clash">Context Clash</h2><a href="context-clash/">Try Context Clash <span aria-hidden="true">→</span></a></div>
 <h3 id="try-context-clash-locally">Try Context Clash locally</h3>
-<p>Install the <a href="https://pypi.org/project/context-clash/">current package</a> in a fresh environment. These steps were checked with <a href="https://pypi.org/project/context-clash/0.5.1/">Context Clash 0.5.1</a>.</p>
+<p>Install the <a href="https://pypi.org/project/context-clash/">current package</a> in a fresh environment. These steps were checked with <a href="https://pypi.org/project/context-clash/0.7.0/">Context Clash 0.7.0</a>.</p>
 <p>When comparing commands, check the working directory. For example, the same script name in <code>apps/web</code> and <code>apps/api</code> can refer to different tasks. <a href="https://github.com/aditi-p31/context-clash/blob/main/docs/action-details.md#replay-a-package-change-offline">Try a package change</a>.</p>
 <pre><code class="language-sh">python3 -m pip install context-clash
 context-clash --list-agents
 </code></pre>
 <p>List supported guides. Then run <code>context-clash .</code> in your project. Review folder scope before acting on a finding. Keep reports private. <a href="https://github.com/aditi-p31/context-clash#try-it-on-your-project">Check a repository</a>.</p>
+<p><strong>Will the full guide fit?</strong> From your project root, run <code>context-clash . --codex-budget .</code> or replace the last dot with a subdirectory. The <a href="https://github.com/aditi-p31/context-clash/blob/main/docs/reference.md#will-the-full-codex-guide-fit-in-a-subdirectory">size estimate</a> shows where a guide could be cut off under the default settings. Run <code>--missing-files</code> separately.</p>
 <h3 id="check-a-package-manager-change">Check a package manager change</h3>
 <p>Suppose <code>AGENTS.md</code> says “Package manager: pnpm only” and <code>CLAUDE.md</code> still says “Run <code>yarn lint</code>.” Check whether both instructions apply to the same package and whether its scripts have an exception.</p>
-<p>Try the <a href="https://github.com/aditi-p31/context-clash/blob/a55c8bed9a5d3da67e3d5247d2a7dab17ad8884e/downloads/v0.5.2.dev1/context-clash-review.pyz">standalone 0.5.2.dev1 preview</a> for this check. Download the raw file, then run the command below with your project path. The browser example and PyPI 0.5.1 predate this rule.</p>
-<pre><code class="language-sh">python3 context-clash-review.pyz /path/to/project
+<p>Use the installed command in a trusted checkout. You can also <a href="https://github.com/aditi-p31/context-clash/blob/v0.7.0/docs/install.md">download the offline checker</a>. The browser example covers a smaller set of rules.</p>
+<pre><code class="language-sh">context-clash /path/to/project
 </code></pre>
-<p>Look for <a href="https://github.com/aditi-p31/context-clash/blob/a55c8bed9a5d3da67e3d5247d2a7dab17ad8884e/docs/reference.md#script-commands-and-package-manager-policies"><code>script-manager</code></a>. It asks for review and leaves the strong gate unchanged. An install-only rule can coexist with a different script runner. The checker reads instructions without executing the scripts. Keep reports private.</p>
+<p>Look for <a href="https://github.com/aditi-p31/context-clash/blob/v0.7.0/docs/reference.md#script-commands-and-package-manager-policies"><code>script-manager</code></a>. It asks for review and leaves the strong gate unchanged. An install-only rule can coexist with a different script runner. The checker reads instructions without executing the scripts. Keep reports private.</p>
 <h3 id="archived-context-clash-example">Archived Context Clash example</h3>
 <pre><code class="language-sh">(cd context-clash &amp;&amp; python3 -ISB examples/replay_package.py downloads/v0.4.0/context-clash-review.pyz)
 </code></pre>
@@ -178,15 +181,16 @@ context-clash --list-agents
 <p><strong>For a pull request</strong>, start with the <a href="https://github.com/aditi-p31/context-clash/blob/f5ee065024311a95ada6f2a0ac26957763d71998/docs/action.md#add-the-check">advisory Action</a> if reviewers can see repository paths. Include relevant package manifests in path filters. Check scan completeness and read both instructions in their working directories. A quiet scan can miss conflicts. Keep full CLI output private because it can include ignored files and guide text.</p>
 <div class="section-title"><h2 id="joulepick">JoulePick</h2><a href="joulepick/">Try JoulePick <span aria-hidden="true">→</span></a></div>
 <h3 id="try-joulepick-locally">Try JoulePick locally</h3>
-<p>Install the <a href="https://pypi.org/project/joulepick/">current package</a> in a fresh environment. These steps were checked with <a href="https://pypi.org/project/joulepick/0.3.0/">JoulePick 0.3.0</a>.</p>
+<p>Install the <a href="https://pypi.org/project/joulepick/">current package</a> in a fresh environment. These steps were checked with <a href="https://pypi.org/project/joulepick/0.4.0/">JoulePick 0.4.0</a>.</p>
 <p>Use <a href="https://github.com/aditi-p31/joulepick/blob/main/docs/own-tasks-reference.md#strict-budget-decisions"><code>--strict-decision</code></a> with <code>--budget-gb</code> to withhold a recommendation when the measurements are inconclusive.</p>
 <pre><code class="language-sh">python3 -m pip install joulepick
 joulepick own-tasks --help
 </code></pre>
 <p>For the mock run and your own tasks on macOS or Linux, Python 3.9 or newer with <code>python3 -m pip install --no-deps joulepick</code> is enough. Start with the mock run before downloading models. It tests the workflow without measuring energy. Review model identities and uncertainty before choosing a file. <a href="https://github.com/aditi-p31/joulepick/blob/main/docs/own-tasks.md#try-it-without-a-model">Try a simulated workload</a>.</p>
+<p><strong>How much energy did a request use?</strong> Try the <a href="https://github.com/aditi-p31/joulepick/blob/main/docs/windows.md">two offline traces</a> with <code>joulepick windows</code>. The first totals 36 J across two phases. The second measures 350 J in total and leaves individual estimates empty because the requests overlap. Missing readings are not zero.</p>
 <h3 id="check-the-measurement-window">Check the measurement window</h3>
 <p>Suppose a machine draws a steady 36 W for one second. The first 370 ms use 13.32 J. With 100 ms readings, assigning each whole interval to one phase can give 10.8 or 14.4 J for those same 370 ms. The total still comes to 36 J. This is a synthetic timing example.</p>
-<p>Before comparing short phases, check whether the readings and task events use the same clock. If a reading spans a boundary, splitting its energy in proportion to the overlap assumes steady power within that interval. Report that split as an estimate. If timing is uncertain, keep the whole-run figure and omit the phase split. <a href="https://github.com/aditi-p31/joulepick/blob/v0.3.0/src/joulepick/energy.py#L114-L197">See how JoulePick handles samples and counters</a>.</p>
+<p>Before comparing short phases, check whether the readings and task events use the same clock. If a reading spans a boundary, splitting its energy in proportion to the overlap assumes steady power within that interval. Report that split as an estimate. If timing is uncertain, keep the whole-run figure and omit the phase split. <a href="https://github.com/aditi-p31/joulepick/blob/v0.4.0/docs/windows.md">See the input formats and limits</a>.</p>
 <h3 id="archived-joulepick-example">Archived JoulePick example</h3>
 <pre><code class="language-sh">(cd joulepick &amp;&amp; python3 -ISB examples/paired_csv.py src/joulepick/data/p1_per_task_energy.csv 3b_q5_K_M 3b_q4_K_M 542)
 </code></pre>
